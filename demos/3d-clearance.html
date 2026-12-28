@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Clearance · Gerald Juwah</title>
+<meta name="description" content="Inspect a clash between insulated pipes. Raise CWS-102 by 100 mm and see how the measured gap and suggested review order change.">
+<style>*{box-sizing:border-box}
+:root{--ink:#0c213f;--blue:#174ee0;--muted:#4e617b;--line:#d8e2ef;--light:#f1f6fd;--green:#086554;--rust:#9c380f;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:#f6f9fe;color:var(--ink);font:16px/1.5 "Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(92%,1180px);margin:auto}
+nav,.row,.stats,.top,.heading,.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav,.heading,.row,.top{justify-content:space-between}
+nav{min-height:74px;font-size:.94rem;font-weight:650}
+nav a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:-.03em;font-size:1.05rem;color:var(--ink)}
+.brand svg{width:38px;height:38px}
+.top{padding:32px 0 20px;align-items:end}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.94rem,4.5vw,3.3rem);letter-spacing:-.055em;line-height:1.06;margin:9px 0 12px}
+h2{font-size:1.14rem;letter-spacing:-.03em;line-height:1.3}
+h3{font-size:1rem}
+.kicker,.stats span,th,.mono{font:600 .75rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kicker,.mono{color:var(--blue)}
+p,footer{color:var(--muted);max-width:74ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#112d55;border-radius:14px;color:white;margin-bottom:20px;padding:20px 0}
+.stats>div{padding:0 clamp(12px,2vw,28px);min-width:0}
+.stats>div+div{border-left:1px solid #426189}
+.stats span{color:#bdcff5;display:block;font-size:clamp(.65rem,1.5vw,.78rem)}
+.stats b{display:block;letter-spacing:-.04em;line-height:1.15;font-size:clamp(1.35rem,3.45vw,2.3rem);font-variant-numeric:tabular-nums;margin-top:4px}
+.stats>div:last-child b{color:#7ee3d6}
+.grid{display:grid;grid-template-columns:minmax(262px,30%) minmax(0,1fr);gap:20px;align-items:start}
+aside,article,.panel{min-width:0;border:1px solid var(--line);background:white;border-radius:14px;box-shadow:0 5px 17px #0b346906;overflow:hidden}
+aside,.pad,.heading,details,.notice{padding:20px}
+aside{display:grid;gap:16px}
+aside p,.fine,details p,footer{font-size:.91rem}
+.heading{border-bottom:1px solid var(--line);gap:8px}
+article+article,.panel,details{margin-top:20px}
+label{font-size:.88rem;display:block;font-weight:650}
+input,select,textarea,button,.button{font:inherit;color:inherit;min-width:0;max-width:100%;background:white;border:1px solid #bccce0;border-radius:8px;padding:9px 11px;min-height:42px}
+input,select,textarea{width:100%;margin-top:6px;font-weight:400;font-size:1rem}
+textarea{display:block;resize:vertical;line-height:1.35}
+input[type=range]{padding:0;accent-color:var(--blue);display:block;min-height:24px;cursor:pointer}
+button,.button{display:inline-block;text-decoration:none;font-size:.9rem;font-weight:650;cursor:pointer;color:var(--blue)}
+button:hover,.button:hover{background:#eef5ff;border-color:var(--blue)}
+.primary{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover{background:#0b389b;color:white}
+:focus-visible{outline:3px solid #267bdf;outline-offset:3px}
+output{float:right;color:var(--blue);font-variant-numeric:tabular-nums}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #e4ebf3;vertical-align:middle}
+th{background:#f4f8fd;letter-spacing:.02em}
+td:not(.long){white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.active{background:#edf4ff}
+td button{border:0;border-radius:4px;background:transparent;padding:3px;min-height:34px;text-decoration:underline;text-underline-offset:4px}
+.badge{display:inline-block;font-size:.74rem;font-weight:bold;letter-spacing:.02em;color:var(--green);background:#dbf6ec;border-radius:5px;padding:4px 8px}
+.badge.alert{color:var(--rust);background:#ffebdf}
+.badge.info{color:#63408b;background:#eee7ff}
+.notice{background:#edf4ff;color:#143e73;margin:0;border-radius:9px;font-size:.93rem;overflow-wrap:anywhere}
+.notice b{display:block;margin-bottom:4px}
+aside .notice{padding:14px}
+details{border:1px solid var(--line);border-radius:12px;background:white}
+summary{cursor:pointer;font-weight:bold;color:#204f94}
+details p{margin:12px 0 4px;max-width:94ch}
+figure{margin:0}
+figure svg,figure img{width:100%;height:auto;display:block}
+figcaption,.caption{font-size:.89rem;color:var(--muted);padding:12px 20px 16px}
+#preview{aspect-ratio:1191/842;object-fit:contain}
+#paper{background:#fff;display:block;cursor:zoom-in;padding:8px}
+#paper.zoom{overflow:auto;cursor:zoom-out}
+#paper.zoom img{width:1450px;max-width:none}
+#scene{background:#112d55}
+.bars{padding:22px}
+.bars>div{margin-bottom:21px}
+.bars>div:last-child{margin-bottom:0}
+.bar{width:100%;height:16px;border-radius:5px;background:var(--light);margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:#6b84a9}
+.bar i.accent{background:var(--blue)}
+.bar i.actual{background:#008777}
+.chartitem span{font-size:.95rem}
+.extra{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.extra>*{min-width:0}
+footer.wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:24px 0 50px;max-width:1180px}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:14px}.wrap{width:min(93%,680px)}.top{align-items:start;padding:24px 0 14px}.stats{margin-bottom:14px}.row{gap:10px}nav{gap:9px;min-height:62px}.brand{font-size:.94rem}.brand svg{width:30px;height:30px}.heading,aside,.pad,details,.bars{padding:15px}.top p{font-size:.96rem}body{font-size:15px}}
+@media(max-width:490px){.stats{padding:14px 0;align-items:start}.stats>div{padding:0 9px}.stats span{font-size:.655rem;min-height:2.9em;letter-spacing:0}.stats b{font-size:1.19rem}.top>div{max-width:100%}.brand span{display:none}nav{font-size:.88rem}.row{gap:8px}th,td{padding:10px 9px}.bar{height:13px}.chartitem span{font-size:.89rem}.kicker{font-size:.7rem}input,select,button{min-height:44px}}
+
+</style>
+</head><body>
+<header><nav class="wrap" aria-label="Projects">
+<a class="brand" href="https://gejix.github.io/GeraldJuwah-Portfolio/"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#174ee0"/><path d="M21 12H10V28H20V21H16 M30 12V27H24" stroke="white" stroke-width="3" fill="none"/></svg>Gerald Juwah<span> / AI lab</span></a>
+<div class="row"><a href="https://gejix.github.io/GeraldJuwah-Portfolio/#projects">All demos</a><a href="https://github.com/Gejix/3d-clearance">GitHub ↗</a></div></nav></header>
+<main class="wrap"><div class="top"><div>
+<div class="kicker">03 / 06 &nbsp; · &nbsp; Plant layout · Nearest neighbours</div>
+<h1>3D Clearance</h1><p>Inspect a clash between insulated pipes. Raise CWS-102 by 100 mm and see how the measured gap and suggested review order change.</p></div>
+<div class="row"><button id="reset">Reset sample</button><button class="primary" id="export">Export CSV</button></div>
+</div><div id="stats" class="stats" role="status" aria-live="polite"></div>
+<noscript>This interactive example needs JavaScript. See the GitHub repository for the sample reports.</noscript>
+<div class="grid"><aside><h2>Plant room geometry</h2><label>Pipe to move<select id="chosen"></select></label><label for="rise"><output id="riseVal"></output>Vertical shift<input id="rise" type="range" min="-300" max="300" step="5"></label><label for="minimum"><output id="minimumVal"></output>Minimum gap<input id="minimum" type="range" min="0" max="200" step="5"></label><label for="angle"><output id="angleVal"></output>Rotate view<input id="angle" type="range" min="-180" max="180" step="1"></label><label>Inspect a pair<select id="pair"></select></label><div class="notice" id="finding" role="status"></div>
+<p>Only the chosen pipe moves. Selecting another resets the shift. The gap check includes insulation.</p></aside><div style="min-width:0"><article><div class="heading"><h2>Isometric view</h2><span class="mono">CW-47 · mm</span></div>
+<figure><svg id="scene" role="img" aria-label="Axonometric view of the pipe routes and selected gap" viewBox="0 0 800 426"></svg>
+<figcaption id="caption"></figcaption></figure></article><article><div class="heading"><h2>Pair review</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Pair review"><table><thead><tr><th scope="col">Pipes</th><th scope="col">Gap (mm)</th><th scope="col">Check</th><th scope="col">AI priority</th></tr></thead><tbody id="rows"></tbody></table></div><div class="caption">Select a pair to see the closest points. Negative gaps mean the two insulation envelopes overlap.</div></article></div></div>
+<details><summary>How the model works and where it can fail</summary><p>The geometry check minimises the distance between finite straight centrelines and subtracts both insulated radii. The model ranks a pair using the gap and the larger outside diameter, weighted by distance to three of 19 fictional examples. The priority never overrides a clash.</p>
+<p>The projection is a guide. The numerical model uses rounded ends and excludes valves, bends, intended connections and maintenance zones. The initial 50 mm gap is an illustrative project setting. Confirm the required clearances with a plant designer.</p><p><a href="https://github.com/Gejix/3d-clearance#readme">Method and Python instructions ↗</a></p></details>
+</main><footer class="wrap"><span>Fictional data · Runs in this browser · Changes reset on reload</span><span><a href="https://github.com/Gejix/3d-clearance/blob/main/PlantRoom.obj">OBJ model</a> &nbsp; · &nbsp; <a href="https://github.com/Gejix/3d-clearance/blob/main/model.json">Geometry</a> &nbsp; · &nbsp; <a href="https://github.com/Gejix/3d-clearance/blob/main/review_examples.csv">Priority examples</a></span></footer>
+<script type="application/json" id="sample">{"runs":[{"tag":"CHW-101","name":"Chilled water supply","service":"CHW","dn":100,"od":114.3,"wall":6,"insulation":30,"a":[0,1300,2000],"b":[4600,1300,2000]},{"tag":"CWS-102","name":"Cold water feed","service":"","dn":80,"od":88.9,"wall":5.5,"insulation":20,"a":[800,0,2120],"b":[800,3100,2120]},{"tag":"HTG-103","name":"Heating return","service":"HTG","dn":150,"od":168.3,"wall":7.1,"insulation":40,"a":[2360,0,2230],"b":[2360,3100,2230]},{"tag":"CHW-104","name":"Chilled supply branch","service":"CWS","dn":65,"od":76.1,"wall":5.2,"insulation":25,"a":[3800,0,2380],"b":[3800,3100,2380]},{"tag":"HTG-105","name":"Heat distribution header","service":"HTG","dn":80,"od":88.9,"wall":5.5,"insulation":25,"a":[0,2400,2640],"b":[4600,2400,2640]},{"tag":"CWS-106","name":"Cold water riser","service":"CWS","dn":50,"od":60.3,"wall":3.9,"insulation":15,"a":[3650,2300,600],"b":[3650,2300,3100]}],"training":[[-100.0,220.0,2.0],[-40.0,140.0,2.0],[-20.0,90.0,2.0],[-10.0,170.0,2.0],[-5.0,210.0,2.0],[-8.0,50.0,2.0],[0.0,140.0,2.0],[10.0,65.0,1.0],[15.0,150.0,1.0],[25.0,110.0,1.0],[40.0,160.0,1.0],[47.0,75.0,1.0],[55.0,200.0,1.0],[92.0,70.0,0.0],[89.0,140.0,0.0],[115.0,180.0,0.0],[170.0,90.0,0.0],[250.0,160.0,0.0],[550.0,100.0,0.0]]}</script>
+<script>// Closest points on two finite 3D segments. Enumerate the stationary
+// solution, when interior, and the minimisers along the four edges.
+const sub = (a,b) => a.map((x,i) => x - b[i]);
+const dot = (a,b) => a.reduce((s,x,i) => s + x*b[i],0);
+const advance = (p,u,t) => p.map((x,i) => x + u[i]*t);
+const clamp = x => Math.min(1,Math.max(0,x));
+const radius = p => p.od/2 + p.insulation;
+function nearest(p, q) {
+  const a=p.a, b=q.a, u=sub(p.b,a), v=sub(q.b,b), w=sub(a,b);
+  const A=dot(u,u), B=dot(u,v), C=dot(v,v), D=dot(u,w), E=dot(v,w);
+  if (!A || !C) throw Error('Zero length run');
+  const pairs = [];
+  const det=A*C-B*B;
+  if (det > 1e-14*A*C) {
+    const s=(B*E-C*D)/det, t=(A*E-B*D)/det;
+    if (s===clamp(s) && t===clamp(t)) pairs.push([s,t]);
+  }
+  for (const j of [0,1]) pairs.push([j,clamp((B*j+E)/C)],[clamp((B*j-D)/A),j]);
+  return pairs.map(([s,t]) => {
+    const x=advance(a,u,s), y=advance(b,v,t);
+    return {x, y, dist:Math.hypot(...sub(x,y))};
+  }).sort((a,b) => a.dist-b.dist)[0];
+}
+function rank(gap, od, training) {
+  const nbrs = training.map(([x,y,c]) => [Math.hypot(gap-x, od-y), c])
+    .sort((a,b) => a[0]-b[0]).slice(0,3);
+  const votes = [0,0,0];
+  for (const [d,c] of nbrs) votes[c] += nbrs[0][0] === 0 ? Number(d === 0) : 1/d;
+  return ['routine','soon','first'][votes.indexOf(Math.max(...votes))];
+}
+function checkPairs(runs, minimum, training) {
+  return runs.flatMap((p,i) => runs.slice(i+1).map(q => {
+    const near=nearest(p,q), gap=near.dist-radius(p)-radius(q);
+    return {...near,p,q,gap, key:p.tag+' / '+q.tag,
+      status:gap<0 ? 'OVERLAP' : gap<minimum ? 'NEAR' : 'CLEAR',
+      priority:rank(gap, Math.max(p.od,q.od), training)};
+  })).sort((a,b) => a.gap-b.gap);
+}
+
+'use strict';
+
+const sample = JSON.parse(document.getElementById('sample').textContent);
+const el = id => document.getElementById(id);
+const fmt = (number, digits = 1) => Number(number.toFixed(digits)).toLocaleString('en-GB', {maximumFractionDigits: digits});
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const set = (id, text) => { el(id).textContent = text; };
+function stats(...values) {
+  el('stats').innerHTML = values.map(([title, value]) => '<div><span>' + esc(title) + '</span><b>' + esc(value) + '</b></div>').join('');
+}
+function badge(status) {
+  const kind = ['PASS','CLEAR','BELOW'].includes(status) ? '' : ['REVIEW','NEAR','WATCH'].includes(status) ? 'info' : 'alert';
+  return '<span class="badge ' + kind + '">' + esc(status) + '</span>';
+}
+function options(id, entries) {
+  const select = el(id);
+  select.replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
+}
+function exportRows(filename, columns, rows) {
+  const quote = v => {
+    let value = String(v ?? '');
+    if (typeof v === 'string' && /^[\s]*[=+@\-\t\r\n]/.test(value)) value = "'" + value;
+    return '"' + value.replace(/"/g, '""') + '"';
+  };
+  const csv = [columns, ...rows].map(row => row.map(quote).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff', csv], {type: 'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function bars(id, items) {
+  const ceiling = Math.max(1, ...items.map(x => x[1]));
+  el(id).innerHTML = items.map(([title, value, color, label]) => '<div class="chartitem"><div class="row"><span>' + esc(title) + '</span><b>' + esc(label) + '</b></div><div class="bar"><i class="' + color + '" style="width:' + (100 * value / ceiling) + '%"></i></div></div>').join('');
+}
+
+let runs, pairs;
+function draw() {
+  const a = Number(el('angle').value) * Math.PI/180;
+  set('angleVal',el('angle').value + '°');
+  const item = pairs.find(r => r.key === el('pair').value) || pairs[0];
+  const project = ([x,y,z]) => {
+    x -= 2300; y -= 1550; z -= 1900;
+    return [400+.083*(x*Math.cos(a)-y*Math.sin(a)),227+.083*((x*Math.sin(a)+y*Math.cos(a))*.5-z*.866)];
+  };
+  const line = (x,y,color,width,more='') => {
+    const [x1,y1]=project(x),[x2,y2]=project(y);
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" '+more+'/>';
+  };
+  let out='';
+  for (let x=0;x<=4600;x+=460) out+=line([x,0,600],[x,3100,600],'#28476e',1);
+  for (let y=0;y<=3100;y+=310) out+=line([0,y,600],[4600,y,600],'#28476e',1);
+  const selected=[item.p,item.q];
+  const paint=run => {
+    const k=selected.indexOf(run);
+    const color=k<0?'#5a7699':k?'#ffc56e':'#58e5dc';
+    const width=.166*radius(run);
+    return line(run.a,run.b,'#112d55',width+4,'stroke-linecap="round"')+
+      line(run.a,run.b,color,width,'stroke-linecap="round"')+
+      line(run.a,run.b,'white',1.8,'stroke-dasharray="10 6" opacity=".72"');
+  };
+  out+=runs.filter(r=>!selected.includes(r)).map(paint).join('')+selected.map(paint).join('');
+  out+=line(item.x,item.y,'#fc6b68',4);
+  for (const point of [item.x,item.y]) {
+    const [x,y]=project(point);
+    out+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="#ff665f" stroke="white" stroke-width="2"/>';
+  }
+  selected.forEach((p,i) => {
+    out+='<text x="'+(i?220:30)+'" y="37" font-size="22" font-weight="650" fill="'+(i?'#ffc56e':'#58e5dc')+'">'+esc(p.tag)+'</text>';
+  });
+  el('scene').innerHTML=out;
+  el('finding').innerHTML='<b>'+esc(item.status)+' · '+fmt(item.gap,2)+' mm</b>'+fmt(item.dist,2)+' mm centre distance − '+fmt(radius(item.p),2)+' mm − '+fmt(radius(item.q),2)+' mm. AI priority · '+item.priority+'.';
+  set('caption','Closest points in mm · ['+item.x.map(Math.round).join(', ')+'] and ['+item.y.map(Math.round).join(', ')+']. The highlighted routes are drawn over the other runs.');
+  el('rows').innerHTML=pairs.map((r,i) => '<tr class="'+(item===r?'active':'')+'"><td><button data-i="'+i+'">'+esc(r.key)+'</button></td><td>'+fmt(r.gap,2)+'</td><td>'+badge(r.status)+'</td><td>'+r.priority+'</td></tr>').join('');
+}
+function recalc() {
+  const key=el('pair').value;
+  runs=structuredClone(sample.runs);
+  const shifted=runs[+el('chosen').value];
+  const dz=+el('rise').value, minimum=+el('minimum').value;
+  for(const end of ['a','b']) shifted[end][2]+=dz;
+  set('riseVal',dz+' mm');
+  set('minimumVal',minimum+' mm');
+  pairs=checkPairs(runs,minimum,sample.training);
+  options('pair',pairs.map(r=>[r.key,r.key]));
+  if(key) el('pair').value=key;
+  const count=state=>pairs.filter(r=>r.status===state).length;
+  stats(['Overlaps',count('OVERLAP')],['Below gap',count('NEAR')],['Clear pairs',count('CLEAR')+' / '+pairs.length]);
+  draw();
+}
+options('chosen',sample.runs.map((r,i)=>[i,r.tag]));
+el('chosen').onchange=()=>{el('rise').value=0;recalc();};
+el('angle').oninput=draw;
+el('pair').onchange=draw;
+el('minimum').oninput=el('rise').oninput=recalc;
+el('rows').onclick=e=>{
+  if(!e.target.closest('button'))return;
+  el('pair').value=pairs[+e.target.dataset.i].key;
+  draw();
+};
+el('export').onclick=()=>exportRows('clearances.csv',
+  ['pair','shifted_run','vertical_shift_mm','point_a','point_b','centre_mm','gap_mm','minimum_mm','status','ml_priority'],
+  pairs.map(r=>[r.key,runs[+el('chosen').value].tag,+el('rise').value,r.x.join(' '),r.y.join(' '),+r.dist.toFixed(2),+r.gap.toFixed(2),+el('minimum').value,r.status,r.priority]));
+el('reset').onclick=()=>{
+  el('angle').value=32; el('rise').value=0; el('chosen').value=1; el('minimum').value=50;
+  el('pair').value=''; recalc();
+};
+el('reset').onclick();
+</script>
+</body></html>

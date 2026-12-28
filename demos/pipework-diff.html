@@ -1,0 +1,228 @@
+<!doctype html><html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PipeworkDiff · Tender revision review</title>
+<style>*{box-sizing:border-box}
+:root{--blue:#1549d0;--ink:#14223d;--sub:#475974;--faint:#65768c;--line:#d7e1eb;--paper:#fff;--soft:#f5f8fc}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.46 "Segoe UI",Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+button,a,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer;font-weight:600;font-size:.92rem}
+a{color:var(--blue);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+button{background:white;border:1px solid #cbd7e4;border-radius:8px;padding:11px 16px;min-height:43px}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:hover{background:#eaf1fa}
+:focus-visible{outline:3px solid #f38625;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(91%,1080px);margin:auto}
+.top,.title,.buttons,.word,nav,h2,#outcome>div{display:flex;align-items:center;gap:16px}
+.top,.title,h2,#outcome>div{justify-content:space-between}
+.top{min-height:74px}
+.word{font-size:1.36rem;font-weight:750;letter-spacing:-.045em;gap:10px}
+.word svg{flex-shrink:0}
+nav{gap:22px}
+.title{padding-top:36px}
+.tag,.ref{color:var(--blue);text-transform:uppercase;font:600 .79rem/1.45 ui-monospace,Consolas,monospace;letter-spacing:.07em}
+h1{font-size:clamp(1.7rem,3.2vw,2.6rem);letter-spacing:-.052em;line-height:1.14;margin-top:7px}
+.buttons{gap:10px}
+#export{color:white;background:var(--blue);border-color:transparent}
+#export:hover{background:#0c379d}
+.hint{color:var(--sub);margin:12px 0 25px}
+.desk{display:grid;grid-template-columns:29% 1fr;gap:22px;align-items:start}
+aside,.comparison{min-width:0}
+.panel{border-radius:14px;background:white;border:1px solid var(--line);box-shadow:0 3px 6px #2c4c8404;overflow:hidden}
+h2{font-size:1.08rem;letter-spacing:-.024em;min-height:57px;padding:14px 20px}
+small{font-size:.86rem;color:var(--sub);font-weight:400;letter-spacing:0}
+#rows{display:grid}
+#rows button{width:100%;text-align:left;border-radius:0;border:0;position:relative;border-top:1px solid #e5ebf2;padding:15px 20px 14px;background:transparent;font-weight:400;display:grid;gap:4px}
+#rows button:focus-visible{outline-offset:-4px}
+#rows button:hover{background:#f3f7ff}
+#rows .active{background:#edF3ff;box-shadow:inset 4px 0 0 var(--blue)}
+#rows strong{font-size:1rem;letter-spacing:-.018em;overflow-wrap:anywhere}
+#rows .ref{font-size:.8rem;letter-spacing:0}
+.review,.check{font-size:.86rem;font-weight:500;color:#8c5007}
+.check{color:#07614a}
+.tip{color:var(--sub);padding:18px 10px}
+h3{font-size:1rem;color:var(--ink);margin-bottom:6px}
+.tip p{font-size:.94rem}
+.cells{display:grid;grid-template-columns:24% 34% 42%;padding:6px 20px;align-items:center;border-top:1px solid #e5ebf2;min-height:51px}
+.cells>label,.cells.source label,.source>div:first-child{font-size:.88rem;color:var(--sub)}
+.source{background:#f8fafc;padding-block:12px}
+.source label{display:block}
+.source strong{font-size:1rem}
+.cells>span{overflow-wrap:anywhere;padding-right:12px}
+.cells.changed{background:#fff9ed}
+.cells.changed>label{font-weight:bold;color:#95500a}
+input,select{width:100%;min-width:0;background:#fff;border:1px solid #c6d2df;height:39px;border-radius:6px;padding:5px 10px}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23394d65' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:28px}
+input:invalid{border-color:#bb2c20}
+#outcome{background:#eaf8f3;color:#0d6048;border-top:1px solid #ccece1;padding:17px 20px}
+#outcome.hold{background:#fff5e6;color:#844a10;border-color:#efdcbe}
+#amount{font-size:1.36rem;font-weight:700;letter-spacing:-.04em;text-align:right}
+#detail{font-size:.985rem;margin-top:4px}
+.notes{display:grid;grid-template-columns:1fr 1fr;padding:26px 0;gap:18px}
+.notes p,details p,footer{color:var(--sub)}
+details{border-top:1px solid var(--line);padding:17px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:15px 0;max-width:75ch}
+.scroll{overflow-x:auto}
+table{margin-top:14px;border-collapse:collapse;width:100%;text-align:left;background:white}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+footer{padding:22px 0 42px;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:860px){.title{align-items:start;flex-direction:column;padding-top:22px}.desk{grid-template-columns:1fr;gap:14px}.tip{display:none}#rows{grid-template-columns:1fr 1fr}#rows button:nth-child(even){border-left:1px solid var(--line)}#rows button{padding:11px 13px}h2{min-height:48px;padding:11px 15px}.hint{margin-bottom:16px}}
+@media(max-width:560px){.top{flex-wrap:wrap;gap:12px;padding:13px 0;min-height:58px}.word{font-size:1.13rem}.word svg{width:29px;height:29px}nav{gap:14px}.top a{font-size:.875rem}nav a+a{display:none}.cells{padding:8px 12px;grid-template-columns:31% 31% 38%}.cells>label,.source>div:first-child{font-size:.85rem}.source>div{padding-right:8px}.source label{line-height:1.2;margin-bottom:6px}.cells>span{font-size:.94rem}.cells:has(#description){grid-template-columns:37% 63%}#description{grid-column:1 / -1;margin-top:8px}#rows strong{font-size:.92rem}.notes{grid-template-columns:1fr}.buttons{width:100%}.buttons button{padding:9px 8px;flex:auto;font-size:.9rem}#outcome{padding:16px 12px}#amount{font-size:1.15rem}#score{max-width:8em;text-align:right}input,select{padding-inline:6px}select{background-position:right 5px center;padding-right:19px}}
+
+@media(max-width:560px){.top nav a+a{display:block}.top{flex-wrap:wrap}}
+</style>
+</head><body>
+<header><div class="wrap top"><div class="word"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#2456dd"/><path d="M8 19V11H29V18H15V29H8ZM24 23v10M19 28h10" stroke="white" fill="none" stroke-width="3"/></svg>PipeworkDiff</div>
+<nav><a href="https://gejix.github.io/GeraldJuwah-Portfolio/#projects">All demos</a><a href="https://github.com/Gejix/pipework-diff">GitHub</a></nav></div></header>
+<main class="wrap">
+<div class="title"><div><p class="tag">Tender changes &nbsp;·&nbsp; Logistic regression &nbsp;·&nbsp; Simulated data</p><h1>Check a tender revision</h1></div>
+<div class="buttons"><button id="reset" type="button">Reset sample</button><button id="export" type="button">Export review CSV</button></div></div>
+<p class="hint">Choose a revised item. Edit its quantity or material to see when the old rate stops applying.</p>
+<div class="desk"><aside><div class="panel"><h2>Revised items <small>Rev B</small></h2><div id="rows"></div></div>
+<div class="tip"><h3>Where to start</h3><p>B-27 has six extra valves. Change the material to SS316, then check B-77 to see why two similar lines need a human decision.</p></div></aside>
+<section class="panel comparison"><h2>Compare line items <small id="score"></small></h2>
+<div class="cells source"><div>Field</div><div><label id="suggest"></label><strong id="prevRef"></strong></div><div><label>Revised item</label><strong id="editRef"></strong></div></div>
+<div class="cells"><label for="description">Description</label><span id="was-description"></span><input id="description" type="text" required maxlength="70" pattern="[A-Za-z0-9][ -~]*"></div>
+<div class="cells"><label for="zone">Zone</label><span id="was-zone"></span><select id="zone"><option>East</option><option>West</option><option>North</option><option>South</option></select></div>
+<div class="cells"><label for="dn">Size (DN)</label><span id="was-dn"></span><select id="dn"><option>15</option><option>25</option><option>40</option><option>50</option><option>65</option><option>80</option><option>100</option></select></div>
+<div class="cells"><label for="material">Material</label><span id="was-material"></span><select id="material"><option>CS</option><option>SS304</option><option>SS316</option><option>Brass</option></select></div>
+<div class="cells"><label for="unit">Unit</label><span id="was-unit"></span><select id="unit"><option>ea</option><option>m</option></select></div>
+<div class="cells"><label for="qty">Quantity</label><span id="was-qty"></span><input type="number" id="qty" required step="1" min="0" max="100000"></div>
+<div id="outcome" aria-live="polite"><div><strong id="action"></strong><span id="amount"></span></div><p id="detail"></p></div></section>
+</div>
+<div class="notes"><div><h3>Unmatched previous items</h3><p id="unresolved"></p></div><div><h3>Possible matches still open</h3><p id="possible"></p></div></div>
+<details><summary>Original schedule · Revision A</summary><div class="scroll"><table><thead><tr><th>Ref</th><th>Description</th><th>Zone</th><th>DN</th><th>Material</th><th>Unit</th><th>Qty</th><th>Rate</th></tr></thead><tbody id="original"></tbody></table></div></details>
+<details><summary>What the model can miss</summary>
+<p>A logistic regression model trained on 1,200 fictional pairs ranks earlier rows by wording and structured fields. Both rows must select each other, score at least 0.68 and beat alternatives in both directions by at least 0.12. The score is an uncalibrated ranking signal.</p>
+<p>In 24 synthetic stress tests, it proposed 13 matches. Eight were intended pairs and five were false matches. It missed four intended pairs. Abbreviations, changed zones and similar descriptions need particular care.</p>
+<p>Separate rules withhold prices when the listed specifications differ. Even matching text can hide a change elsewhere in the tender. An estimator must check the original documents and rates. No output constitutes a quote or an engineering decision.</p></details>
+<footer>Only the fictional example runs here. Edits stay in this page until reset or refresh. Amounts show the effect of a quantity change at the earlier rate. They exclude all other costs.</footer>
+</main>
+<script>const SAMPLE={"model": {"features": ["token_overlap", "trigram_overlap", "same_zone", "same_dn", "same_material", "same_unit", "same_ref"], "weights": [3.5100929687929137, 1.5929096855239362, 3.9040356034055117, 1.094194413373102, 0.25937669143591785, 1.0230547042486418, 0.6468094175616914], "bias": -7.800808274780685, "threshold": 0.68, "margin": 0.12, "training_pairs": 1200, "training_data": "Synthetic, seed 31", "version": "0.1"}, "old": [{"ref": "A-14", "zone": "East", "description": "Gate valve flanged", "dn": "50", "material": "CS", "unit": "ea", "qty": "12", "rate_gbp": "185"}, {"ref": "A-22", "zone": "East", "description": "Seamless pipe", "dn": "80", "material": "CS", "unit": "m", "qty": "60", "rate_gbp": "42"}, {"ref": "A-09", "zone": "West", "description": "Pipe clamp", "dn": "50", "material": "CS", "unit": "ea", "qty": "6", "rate_gbp": "15"}, {"ref": "A-10", "zone": "West", "description": "Pipe clamp", "dn": "50", "material": "CS", "unit": "ea", "qty": "4", "rate_gbp": "18"}, {"ref": "A-75", "zone": "North", "description": "Pressure gauge", "dn": "15", "material": "Brass", "unit": "ea", "qty": "1", "rate_gbp": "120"}], "initial": [{"ref": "B-27", "zone": "East", "description": "Flanged gate valve", "dn": "50", "material": "CS", "unit": "ea", "qty": "18", "rate_gbp": ""}, {"ref": "B-64", "zone": "East", "description": "Seamless pipe", "dn": "80", "material": "SS316", "unit": "m", "qty": "72", "rate_gbp": ""}, {"ref": "B-77", "zone": "West", "description": "Pipe clamp", "dn": "50", "material": "CS", "unit": "ea", "qty": "10", "rate_gbp": ""}, {"ref": "B-88", "zone": "West", "description": "Y strainer", "dn": "40", "material": "SS316", "unit": "ea", "qty": "2", "rate_gbp": ""}]};</script><script>'use strict';
+/* Local inference for the same fixed sample as diff.py. No uploads or network I/O. */
+const {model,old,initial}=SAMPLE;
+const id=key=>document.getElementById(key);
+const normal=value=>String(value).toLowerCase().trim().replace(/\s+/g,' ');
+const words=s=>normal(s).match(/[a-z0-9]+/g)||[];
+const order=s=>normal(s).split(' ').sort().join(' ');
+function grams(s) {
+  const c=words(s).join(' '), parts=[];
+  for(let i=0;i<c.length-2;i++)parts.push(c.slice(i,i+3));
+  return parts;
+}
+function overlap(left,right) {
+  const a=new Set(left), b=new Set(right);
+  return [...a].filter(k=>b.has(k)).length/Math.max(1,new Set([...a,...b]).size);
+}
+function score(a,b) {
+  const f=[overlap(words(a.description),words(b.description)),overlap(grams(a.description),grams(b.description)),
+    ...['zone','dn','material','unit','ref'].map(k=>Number(normal(a[k])===normal(b[k])))];
+  const value=model.weights.reduce((v,w,i)=>v+w*f[i],model.bias);
+  return 1/(1+Math.exp(-value));
+}
+function getResults(rev) {
+  const matrix=rev.map(b=>old.map(a=>score(a,b)));
+  const used=new Set(),pending=new Set();
+  const rows=rev.map((b,j)=>{
+    const values=matrix[j], best=Math.max(...values), idx=values.indexOf(best);
+    const other=matrix.filter((_,k)=>j!==k).map(s=>s[idx]);
+    const candidates=old.filter((_,i)=>best-values[i]<model.margin);
+    if(best<model.threshold)return {b,best,status:'Unmatched revised',reason:'No strong match. Check whether this is new scope or a missed match.'};
+    if(candidates.length>1 || best-Math.max(...other)<model.margin) {
+      candidates.forEach(a=>pending.add(a));
+      return {b,best,candidates,status:'Ambiguous',reason:'More than one pairing is plausible. Check the source rows for duplication or a split before using a price.'};
+    }
+    const a=old[idx];used.add(a);
+    const flags=['zone','dn','material','unit'].filter(k=>normal(a[k])!==normal(b[k]));
+    if(order(a.description)!==order(b.description))flags.push('description');
+    if(flags.length)return {a,b,best,status:'Reprice',reason:'Check the changed '+flags.map(k=>k==='dn'?'nominal size':k).join(', ')+'. Get a revised price before quoting.'};
+    if(!a.rate_gbp)return {a,b,best,status:'Rate missing',reason:'The previous schedule has no price.'};
+    if(b.rate_gbp&&Number(a.rate_gbp)!==Number(b.rate_gbp))return {a,b,best,status:'Reprice',reason:'The quoted rate changed. Check the revised price.'};
+    const change=Number(b.qty)-Number(a.qty);
+    // The browser examples accept whole units only. Python additionally supports decimal metres.
+    const amount=change*Math.round(Number(a.rate_gbp)*100)/100;
+    return {a,b,best,status:change?'Check quantity':'Check match',amount,reason:'The listed attributes match. Confirm the scope and previous rate with the estimator.'};
+  });
+  return {rows,omissions:old.filter(a=>!used.has(a)&&!pending.has(a)),pending:[...pending]};
+}
+if(typeof module!=='undefined' && module.exports) module.exports={getResults,score};
+else launch();
+function launch(){
+  const cash=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2,minimumFractionDigits:0}).format(n);
+  const format=n=>(n>0?'+':'')+cash(n);
+  const resetRows=()=>initial.map(row=>({...row}));
+  let revision=resetRows(),active=0,analysis=getResults(revision);
+  const setText=(key,t)=>{id(key).textContent=t;};
+  const elem=(tag,txt,cls)=>Object.assign(document.createElement(tag),{textContent:txt,className:cls||''});
+  const attr=['description','zone','dn','material','unit','qty'];
+  function selectRow(n) {
+    active=n;
+    const current=revision[active];
+    for(const k of attr)id(k).value=current[k];
+    setText('editRef',current.ref);
+    update();
+  }
+  function update(){
+    analysis=getResults(revision);
+    const r=analysis.rows[active], a=r.a, b=r.b;
+    id('rows').replaceChildren(...analysis.rows.map((entry,i)=>{
+      const el=elem('button','',i===active?'active':'');
+      el.type='button'; el.setAttribute('aria-pressed',String(i===active));
+      el.append(elem('span',entry.b.ref,'ref'),elem('strong',entry.b.description),
+        elem('span',entry.status, entry.amount===undefined?'review':'check'));
+      el.onclick=()=>{selectRow(i);id('rows').children[i].focus({preventScroll:true})};
+      return el;
+    }));
+    const q=id('qty'),desc=id('description');
+    const valid=q.value!==''&&q.validity.valid&&desc.validity.valid&&words(desc.value).length>0;
+    id('export').disabled=!valid;
+    setText('prevRef',a?a.ref:r.candidates?r.candidates.map(c=>c.ref).join(' / '):'No match');
+    for(const k of attr){
+      const target=id('was-'+k);
+      setText('was-'+k,a?a[k]:'—');
+      target.parentElement.classList.toggle('changed',!!a&&(k==='description'?order(a[k])!==order(b[k]):normal(a[k])!==normal(b[k])));
+    }
+    setText('suggest',a?'Suggested match':r.candidates?'Check these references':'Previous item');
+    setText('score',valid?'Top match score '+r.best.toFixed(3):'Check the input');
+    const good=valid&&r.amount!==undefined;
+    id('outcome').classList.toggle('hold',!good);
+    setText('action',valid?r.status:'Fix the revised row');
+    setText('amount',good?format(r.amount):'Price withheld');
+    setText('detail',good?'('+b.qty+' − '+a.qty+') × '+cash(a.rate_gbp)+(a.unit==='ea'?' each':' per metre')+' at the old rate. '+r.reason:
+      valid?r.reason:'Enter a positive or zero whole quantity up to 100,000 and a short description starting with a letter or number.');
+    setText('unresolved',analysis.omissions.length?analysis.omissions.map(x=>x.ref+' · '+x.description).join(' / '):'None');
+    setText('possible',analysis.pending.length?analysis.pending.map(x=>x.ref+' · '+x.description).join(' / '):'None');
+  }
+  for(const k of attr){
+    id(k).addEventListener('input',()=>{
+      const q=id('qty'),d=id('description');
+      const ok=q.value!==''&&q.validity.valid&&d.validity.valid&&words(d.value).length>0;
+      if(ok){for(const key of attr)revision[active][key]=id(key).value.trim()}
+      update();
+    });
+  }
+  id('reset').onclick=()=>{revision=resetRows();selectRow(0)};
+  id('export').onclick=()=>{
+    const keys=['ref',...attr,'rate_gbp'];
+    const out=[['status','match_score','candidate_refs','delta_gbp','review_note',...keys.map(k=>'old_'+k),...keys.map(k=>'new_'+k)]];
+    for(const r of analysis.rows)out.push([r.status,r.best.toFixed(4),r.candidates?.map(c=>c.ref).join(' | '),r.amount?.toFixed(2),r.reason,...keys.map(k=>r.a?.[k]),...keys.map(k=>r.b[k])]);
+    for(const a of [...analysis.omissions,...analysis.pending])out.push([analysis.pending.includes(a)?'Candidate only':'Unmatched previous','','','','Check original scope',...keys.map(k=>a[k]),...keys.map(()=>'')]);
+    const safe=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^-[0-9]+(\.[0-9]+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+    const csv=out.map(row=>row.map(safe).join(',')).join('\r\n');
+    const link=document.createElement('a');
+    const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'}));
+    link.href=url;link.download='PipeworkDiff-review.csv';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  };
+  for(const row of old){
+    const tr=document.createElement('tr');
+    for(const key of ['ref','description','zone','dn','material','unit','qty','rate_gbp'])tr.append(elem('td',key==='rate_gbp'?cash(row[key]):row[key]));
+    id('original').append(tr);
+  }
+  selectRow(0);
+}
+</script>
+</body></html>
