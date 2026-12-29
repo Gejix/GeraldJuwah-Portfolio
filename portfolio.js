@@ -9,19 +9,56 @@ function showMenu(open) {
 menu.onclick = () => showMenu(!nav.classList.contains('show'));
 document.addEventListener('click',event=>{ if(!menu.contains(event.target)) showMenu(false); });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('show')){showMenu(false); menu.focus();}});
-function showAll() {
-  one('.filters [data-group="all"]').click();
+// Each card owns its tags. Derive sections from matching cards, including new categories.
+const projects = one('#projects');
+const collections = one('.collections');
+const lab = one('#lab'), archive = one('#archive');
+const filterButtons = many('.filters button');
+const cards = many('#projects article');
+const categories = new Set(filterButtons.map(b => b.dataset.group));
+const earlierFirst = new Set(['machine-learning','data-analysis']);
+function selectGroup(group) {
+  if (!categories.has(group)) group = 'all';
+  filterButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.group === group));
+  });
+  let count = 0;
+  for (const card of cards) {
+    card.hidden = group !== 'all' && !card.dataset.kind.split(' ').includes(group);
+    if (!card.hidden) count++;
+  }
+  for (const section of [lab, archive]) {
+    section.hidden = !section.querySelector('article:not([hidden])');
+  }
+  const first = earlierFirst.has(group) || lab.hidden ? archive : lab;
+  if (collections.firstElementChild !== first) collections.prepend(first);
+  one('#results').textContent = count + (count === 1 ? ' project' : ' projects');
+  one('#lab-title').textContent = group === 'machine-learning' ? 'Applied machine learning in engineering' : 'Engineering AI';
+  one('#old-title').textContent = group === 'machine-learning' ? 'My early machine learning projects' : 'Earlier projects';
+  one('#archive .collection-head p').textContent = ({
+    'machine-learning':'I started with classification problems, from predicting a booster landing to recognising patterns in recipes.',
+    'data-analysis':'Explore the notebooks, Power BI reports and interactive charts behind my data work.',
+    'development':'From my first browser apps to a desktop tool built with Python.',
+    'design':'Interfaces, promotional pages and interactive graphics.',
+    'marketing':'A product landing page and the sign-up flow for a newsletter.'
+  })[group] || 'From my first web apps to data dashboards and predictive models.';
 }
-one('.work-title a').addEventListener('click', showAll);
-window.addEventListener('hashchange', () => {
-  if (location.hash === '#archive' && one('#archive').hidden) showAll();
-});
-many('.filters button').forEach(button=>button.onclick = ()=>{
-  const group=button.dataset.group;
-  many('.filters button').forEach(choice=>choice.setAttribute('aria-pressed', String(button===choice)));
-  many('[data-kind]').forEach(work=>work.hidden= group!=='all'&&!work.dataset.kind.split(' ').includes(group));
-  one('.more-projects').hidden = !one('.more-projects [data-kind]:not([hidden])');
-});
+function readFilter() {
+  const anchor = location.hash.slice(1);
+  if (categories.has(anchor) || ['projects','portfolio','lab'].includes(anchor)) {
+    selectGroup(anchor === 'lab' ? 'engineering-ai' : anchor);
+    projects.scrollIntoView({behavior:'instant'});
+  } else selectGroup('all');
+}
+filterButtons.forEach(button => button.addEventListener('click', () => {
+  const group = button.dataset.group;
+  const hash = group === 'all' ? '#projects' : '#' + group;
+  if (location.hash !== hash) window.history.pushState(null,'',hash);
+  selectGroup(group);
+}));
+one('.filters').hidden = false;
+window.addEventListener('hashchange', readFilter);
+readFilter();
 const studies={
   cube:{
     title:'Panorama to Cubemap',tech:'JavaScript / Canvas / Web Workers',
@@ -31,6 +68,7 @@ const studies={
   }
 };
 const box=one('#case');
+many('[data-project]').forEach(button=>button.hidden=false);
 many('[data-project]').forEach(button=>button.onclick=()=>{
   const data=studies[button.dataset.project];
   one('#caseTitle').textContent=data.title;

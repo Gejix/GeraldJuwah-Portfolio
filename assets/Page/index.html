@@ -1,82 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Space Shooting Game</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <style>
-    /* Styles specifically for the game canvas */
-    body {
-      margin: 0;
-      overflow: hidden;
-      background: black;
-      font-family: Arial, sans-serif;
-    }
-
-    #gameCanvas {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-      background: url('../img/space_background.jpg') no-repeat center center;
-      background-size: cover;
-    }
-
-    /* Back to Home button styles */
-    #back-home {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 10px 15px;
-      background-color: #333;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 5px;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      z-index: 100; /* Ensure the back button is on top of the game canvas */
-    }
-
-    #back-home:hover {
-      background-color: #555;
-      color: #ffde29; /* Highlight color on hover */
-    }
-
-    #back-home i {
-      margin-right: 8px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio game · Gerald Juwah</title>
+<link rel="icon" href="../../mark.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#080e21;color:white;font:600 16px/1.35 system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100dvh;background:url('../img/space_background.jpg') no-repeat center/cover}
+nav,footer{position:fixed;left:0;right:0;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px max(12px,env(safe-area-inset-right))}
+nav{top:0;background:linear-gradient(#0009,transparent)}
+footer{bottom:0;justify-content:center;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+a,button{border:1px solid #c2daf58c;color:white;background:#0c1939c9;border-radius:12px;padding:12px;min-height:46px;font:inherit;text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none}
+a:hover,button:active{background:#214985}
+#controls button{width:min(23vw,110px);font-size:20px}
+#controls #shoot{width:min(32vw,140px);background:#1a54df}
+#hint{position:fixed;left:0;right:0;text-align:center;bottom:84px;margin:0;font-size:14px;color:#e6f0ff;text-shadow:0 1px 4px black;pointer-events:none}
+@media(max-width:600px),(pointer:coarse),(max-height:520px){#hint{display:none}nav{font-size:14px;padding:8px}footer{padding-top:3px}#controls button{min-height:48px;padding:6px}}
+</style>
+<script defer src="../js/game.js"></script>
 </head>
 <body>
-  <!-- Back to Home button -->
-  <a href="../../index.html" id="back-home" title="Back to Home">
-    <i class="fas fa-arrow-left"></i> Home
-  </a>
-
-  <!-- Canvas for the game -->
-  <canvas id="gameCanvas"></canvas>
-
-  <!-- Include game JavaScript file -->
-  <script src="../js/game.js" defer></script>
-
-  <!-- Ensure canvas resizes properly -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const canvas = document.getElementById('gameCanvas');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      // Log to make sure canvas size and script runs
-      console.log("Game canvas initialized");
-    });
-
-    // Listen for window resizing
-    window.addEventListener('resize', () => {
-      const canvas = document.getElementById('gameCanvas');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
-  </script>
+<canvas id="gameCanvas" aria-label="Move the ship left or right and fire at the descending targets."></canvas>
+<nav><a href="../../index.html#archive">← Projects</a><span id="score">Hits 0</span><button id="pause">Pause</button></nav>
+<p id="hint">Use ← and → to steer. Press Space to fire.</p>
+<footer id="controls"><button id="left" aria-label="Move left">←</button><button id="shoot">Fire</button><button id="right" aria-label="Move right">→</button></footer>
 </body>
 </html>

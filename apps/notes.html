@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note App · Gerald Juwah</title><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="app.css">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="feed.xml">
+<script defer src="workspace.js"></script>
+</head>
+<body class="notes">
+<header><a href="../" aria-label="Gerald Juwah home"><img src="../mark.svg" width="53" height="46" alt=""></a><a href="../#archive">← Earlier projects</a></header>
+<main>
+<p class="kicker">Personal notebook</p><h1>Note App<span>.</span></h1>
+<p class="lead">Capture ideas, edit them and search your notes. They stay in this browser on this device.</p>
+<p class="notice" role="status" id="storage"></p><p class="notice" role="status" id="status"></p>
+<noscript>Enable JavaScript to use this browser edition.</noscript>
+<div class="layout">
+<form id="editor" class="panel">
+<h2 id="editorTitle">New note</h2>
+<label for="title">Title</label><input id="title" placeholder="Give your note a title" maxlength="90" required autocomplete="off">
+<label for="body">Note</label><textarea id="body" placeholder="Write something to remember…" maxlength="4000" required></textarea>
+<div class="actions"><button class="primary" id="save">Add note</button><button type="button" id="cancel" hidden>Cancel</button></div>
+</form>
+<section><div class="row"><h2>My notes</h2><span id="count" class="small" role="status"></span></div><label for="find">Search notes</label><input type="search" id="find" autocomplete="off" placeholder="Search titles and text"><div id="board"></div><p id="empty" class="empty">Use the form to add your first note.</p></section></div>
+</main>
+<footer><span>Gerald Juwah · Browser edition</span><a href="../#projects">All projects ↗</a></footer>
+</body></html>

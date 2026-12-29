@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todo App · Gerald Juwah</title><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="app.css">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="feed.xml">
+<script defer src="workspace.js"></script>
+</head>
+<body class="todo">
+<header><a href="../" aria-label="Gerald Juwah home"><img src="../mark.svg" width="53" height="46" alt=""></a><a href="../#archive">← Earlier projects</a></header>
+<main>
+<p class="kicker">Personal organiser</p><h1>Todo App<span>.</span></h1>
+<p class="lead">Create lists, add tasks and tick them off. This edition saves your lists in this browser on this device.</p>
+<p class="notice" role="status" id="storage"></p><p class="notice" role="status" id="status"></p>
+<noscript>Enable JavaScript to use this browser edition.</noscript>
+<div class="layout">
+<aside class="panel">
+ <h2>My lists</h2><div class="stack" id="lists"></div>
+ <form id="newList"><label for="listName">New list</label><input autocomplete="off" id="listName" placeholder="e.g. Weekend" maxlength="36" required><button type="submit">Create list</button></form>
+</aside>
+<section class="panel">
+ <div class="row"><h2 id="listTitle">Today</h2><span id="progress" class="small"></span></div>
+ <div class="line"><i id="bar"></i></div>
+ <form id="addTask"><label for="task">New task</label><div class="row"><input id="task" autocomplete="off" placeholder="What needs doing?" maxlength="240" required><button class="primary">Add</button></div></form>
+ <div class="filters" role="group" aria-label="Filter tasks"><button aria-pressed="true" data-view="all">All</button><button aria-pressed="false" data-view="open">Open</button><button aria-pressed="false" data-view="done">Done</button></div>
+ <ul id="tasks"></ul><p class="empty" id="empty">Add your first task above.</p>
+ <div class="row"><button class="light" id="clear" hidden>Clear completed</button><button class="light danger" id="removeList" hidden>Delete list</button></div>
+</section>
+</div>
+</main>
+<footer><span>Gerald Juwah · Browser edition</span><a href="../#projects">All projects ↗</a></footer>
+</body></html>

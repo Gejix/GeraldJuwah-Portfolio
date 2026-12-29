@@ -4,12 +4,80 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1f6fc">
 <title>Gerald Juwah · Digital engineering and applied AI</title>
-<meta name="description" content="Gerald Juwah, MBCS. I lead design replication reviews and build AI tools for engineering and construction. Try six interactive prototypes and explore my earlier work.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="portfolio.css">
+<meta name="description" content="Gerald Juwah, MBCS. Explore my engineering AI tools, machine learning projects, data analysis and web applications.">
+<link rel="icon" href="mark.svg"><link rel="preload" href="portfolio.css" as="style">
+<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="apps/feed.xml">
+<style>
+#loader:not([hidden]){position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:#f3f8ff radial-gradient(#2e6cb61c 1px,transparent 1px) 50% 50% / 22px 22px;color:#0f2b50;pointer-events:none;transition:opacity .21s ease}
+#loader.ready{opacity:0}
+#loader span{display:block;font:600 14px/1.5 system-ui,sans-serif;letter-spacing:.03em;text-align:center}
+#loader .turn{transform-origin:130px 92px;animation:tighten .92s ease-in-out infinite alternate}
+#loader .head{transform-origin:66px 58px;animation:nod .92s ease-in-out infinite alternate}
+#loader .ticks{animation:clicks 1.84s ease-out infinite}
+@keyframes tighten{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes nod{from{transform:rotate(0)}to{transform:rotate(8deg)}}
+@keyframes clicks{0%,38%,76%,100%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#loader *{animation:none!important}#loader:not([hidden]){transition:none}}
+</style>
 <link rel="preload" as="font" href="fonts/Manrope_700Bold.woff" type="font/woff" crossorigin>
 <script defer src="portfolio.js"></script>
 </head>
 <body>
+<div id="loader" hidden role="status" aria-live="polite">
+  <div>
+    <svg width="176" height="132" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:176px;height:132px;stroke:none;fill:none">
+      <ellipse cx="102" cy="134" rx="86" ry="6" fill="#d6e4f7"/>
+      <g stroke="#102b50" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+        <!-- The pipe, flange and bolted cover -->
+        <path fill="#afc8e5" d="M118 131v-21q0-28 28-28h36v24h-34q-6 0-6 7v18Z"/>
+        <path d="M124 121v-12q0-21 23-21h31" stroke="#fff"/>
+        <path d="M113 125h34v8h-34zM177 77h9v34h-9zM153 76h8v35h-8z" fill="#6390c0"/>
+        <path fill="#2b62ca" d="M114 82l16-9 16 9v19l-16 9-16-9z"/>
+        <circle cx="130" cy="92" r="11" fill="#d6e8ff"/>
+        <!-- Work boots and coveralls -->
+        <path d="M48 91l-8 34 12 3 15-27 11 27 13-3-8-34" fill="#174286"/>
+        <path d="M38 124h15l6 5v4H35zM77 124h14l8 5v4H76Z" fill="#102b50"/>
+        <path d="M46 95l2-29q1-11 15-12l12 3q9 3 11 17l-2 21z" fill="#2564ec"/>
+        <path d="M49 79h34v8H48Z" fill="#ffcc52"/>
+        <path d="M50 68l-9 12 8 10" stroke-width="11" stroke="#123870"/>
+        <path d="M57 57l9 13 10-13" fill="#ffd25a"/>
+        <g class="head">
+          <path d="M53 33h33v8l4 6h-5q-2 15-15 12l-10-3-5-8" fill="#a86543"/>
+          <path d="M52 31q-5 18 9 21l5-10 9-7zM69 53q11 2 16-2-1 10-11 9z" fill="#102b50" stroke-width="2"/>
+          <path d="M73 41h15v5H77z" fill="#bfe8ff" stroke-width="2"/>
+          <path d="M47 33q0-20 19-21t21 21z" fill="#ffba28"/>
+          <path d="M62 25v-14h9v14" fill="#ffe18c" stroke-width="2.5"/>
+          <rect x="44" y="30" width="50" height="7" rx="3.5" fill="#ffd258"/>
+        </g>
+        <!-- The arm and spanner pivot together about the bolt -->
+        <g class="turn">
+          <path d="M130 92l-28-34" stroke-width="10"/><path d="M130 92l-28-34" stroke="#c5d8f4" stroke-width="5"/>
+          <path d="M117 84q-3 13 9 17t15-8l-10 2-6-7 3-10z" fill="#e3efff" stroke-width="2.6"/>
+          <path d="M79 76l12 5 15-15" stroke-width="16"/><path d="M79 76l12 5 15-15" stroke-width="10" stroke="#2764db"/>
+          <path d="M94 70l8 8" stroke="#ffdd69" stroke-width="5"/>
+          <path d="M101 62l7-6 8 11-8 6-6-3z" fill="#ffc441"/>
+        </g>
+        <path d="M70 70l8 6" stroke-width="13" stroke="#2764db"/>
+        <g stroke="#1458eb" class="ticks"><path d="M136 63l5-12m2 17 10-7m-24-2-2-10"/></g>
+      </g>
+    </svg>
+    <span>Loading portfolio…</span>
+  </div>
+</div>
+<script>
+(() => {
+  const loader = document.getElementById('loader');
+  loader.hidden = false;
+  const finish = () => {
+    loader.classList.add('ready');
+    setTimeout(() => loader.remove(), 230);
+  };
+  const fallback = setTimeout(finish, 7000);
+  window.addEventListener('load', () => {clearTimeout(fallback);finish()}, {once:true});
+})();
+</script>
+<link rel="stylesheet" href="portfolio.css">
+
 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="icons">
 <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.1.79-.25.79-.56v-2.1c-3.2.7-3.87-1.35-3.87-1.35-.53-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.71.08-.71 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.5 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.44 4.44 0 0 1 1.18 3.09c0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.1c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -21,7 +89,7 @@
 <div class="opening" id="home">
 <header class="wrap">
 <a class="logo" href="#home" aria-label="Gerald Juwah, home"><img src="mark.svg" alt="" width="51" height="44"></a>
-<nav aria-label="Main navigation" id="nav"><a href="#work">What I do</a><a href="#projects">AI projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+<nav aria-label="Main navigation" id="nav"><a href="#work">What I do</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
 <a class="touch" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
 <button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
 </header>
@@ -30,83 +98,172 @@
 <div class="location"><svg aria-hidden="true"><use href="#pin"/></svg>MBCS &nbsp;·&nbsp; Bristol, UK</div>
 <h1>Gerald <br>Juwah<span>.</span></h1>
 <p class="role">Driving Digital Transformation in Engineering</p>
-<p class="summary">I’m a mechanical and piping engineer, data scientist and Power Platform specialist. I lead design replication reviews and build AI tools for engineering teams.</p>
+<p class="summary">I’m a piping engineer and data scientist. I lead design replication reviews and use machine learning, Power BI and web applications to help engineering teams make decisions.</p>
 <div class="buttons">
-<a class="btn solid" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>Try my AI tools</a>
+<a class="btn solid" href="#projects"><svg aria-hidden="true"><use href="#grid"/></svg>Explore projects</a>
 <a class="btn outline" href="https://github.com/Gejix"><svg aria-hidden="true"><use href="#github"/></svg>GitHub profile</a>
 </div>
 </div>
-<div class="portrait"><div class="draft"></div><div class="frame"><img src="gerald.png" alt="Gerald Juwah" width="1087" height="1446" fetchpriority="high"></div></div>
+<div class="portrait"><div class="draft"></div><div class="frame"><img src="gerald.webp" alt="Gerald Juwah" width="1087" height="1446" fetchpriority="high"></div></div>
 </main>
 </div>
-<section id="work" class="wrap block"><div class="work-title"><h2>What I do<span>.</span></h2><a href="#archive">See my earlier projects ↓</a></div><ul class="focus"><li><strong>Digital leadership</strong><p>I lead design replication reviews for Sizewell C, turning lessons from Hinkley Point C into actions for designers.</p></li><li><strong>Applied AI</strong><p>I build tools that flag changes in drawings, models and tenders so engineers can check the evidence.</p></li><li><strong>Project delivery</strong><p>I’ve led teams through piping fabrication and installation, from 3D laser surveys to fit-up on site.</p></li><li><strong>Reporting and automation</strong><p>I’ve built over six Power BI dashboards. At Kier, I cut manual effort on recurring data preparation by about 90%.</p></li></ul></section>
+<section id="work" class="wrap block"><div class="work-title"><h2>What I do<span>.</span></h2><a href="#archive">See my earlier projects ↓</a></div><ul class="focus"><li><strong>Digital leadership</strong><p>I lead design replication reviews for Sizewell C, turning lessons from Hinkley Point C into actions for designers.</p></li><li><strong><a class="ml-shortcut" href="#machine-learning">Machine learning and AI ↗</a></strong><p>I train models to forecast construction timelines and flag changes in drawings, 3D models and tenders for review.</p></li><li><strong>Project delivery</strong><p>I’ve led teams through piping fabrication and installation, from 3D laser surveys to fit-up on site.</p></li><li><strong>Reporting and automation</strong><p>I’ve built over six Power BI dashboards. At Kier, I cut manual effort on recurring data preparation by about 90%.</p></li></ul></section>
 <section id="projects" class="wrap block">
 <div id="portfolio"></div>
-<div class="titlebar"><h2>My projects<span>.</span></h2>
-<div class="filters" role="group" aria-label="Filter projects">
-<button aria-pressed="true" data-group="all">All</button><button aria-pressed="false" data-group="ai">AI demos</button><button aria-pressed="false" data-group="data">Data</button><button aria-pressed="false" data-group="web">Web</button>
+<div class="titlebar">
+  <h2>My projects<span>.</span></h2>
+  <p id="results" role="status" aria-atomic="true">18 projects</p>
 </div>
-</div>
-<div id="lab" data-kind="ai data"><p class="history">Six interactive prototypes, each trained on fictional examples. Change the inputs, inspect a result or download the review.</p><div class="tiles demos">
-<article data-kind="ai data">
+<div class="filters" role="group" aria-label="Filter projects" hidden>
+<button type="button" aria-pressed="true" data-group="all">All</button>
+<button type="button" aria-pressed="false" data-group="engineering-ai">Engineering AI</button>
+<button type="button" aria-pressed="false" data-group="machine-learning">Machine learning</button>
+<button type="button" aria-pressed="false" data-group="data-analysis">Data analysis</button>
+<button type="button" aria-pressed="false" data-group="development">Development</button>
+<button type="button" aria-pressed="false" data-group="design">Design</button>
+<button type="button" aria-pressed="false" data-group="marketing">Marketing</button>
+<button type="button" aria-pressed="false" data-group="archive">Earlier work</button></div>
+<div class="collections">
+<section id="lab" aria-labelledby="lab-title">
+  <div class="collection-head"><h3 id="lab-title">Engineering AI</h3><p>Try each model with fictional data. Change an input to see how the result changes.</p></div>
+  <div class="tiles demos"><article data-kind="engineering-ai machine-learning">
 <a class="art" href="demos/engineering-pdf-intelligence.html" aria-label="Try Engineering PDF Intelligence"><img loading="lazy" src="visuals/engineering-pdf-intelligence.svg" width="760" height="440" alt="Valve CW47-VAL-002, face-to-face dimension 322 mm"></a>
 <div class="category">Naive Bayes</div>
-<h3><a href="demos/engineering-pdf-intelligence.html">Engineering PDF Intelligence</a></h3>
-<p>Check a valve against its tolerance, then explore all 22 dimensioned drawings.</p>
+<h4><a href="demos/engineering-pdf-intelligence.html">Engineering PDF Intelligence</a></h4>
+<p>Check 22 drawings against a tolerance and trace each flagged dimension back to the PDF.</p>
 <div class="links"><a href="demos/engineering-pdf-intelligence.html" aria-label="Open Engineering PDF Intelligence demo">Try demo ↗</a><a aria-label="Source for Engineering PDF Intelligence" href="https://github.com/Gejix/engineering-pdf-intelligence">GitHub</a></div>
 </article>
 
-<article data-kind="ai data">
+<article data-kind="engineering-ai machine-learning">
 <a class="art" href="demos/ifc-review.html" aria-label="Try IFC Review"><img loading="lazy" src="visuals/ifc-review.svg" width="760" height="440" alt="The declared service is CWS. The classifier and register indicate CHW."></a>
 <div class="category">Logistic regression</div>
-<h3><a href="demos/ifc-review.html">IFC Review</a></h3>
+<h4><a href="demos/ifc-review.html">IFC Review</a></h4>
 <p>Find missing and incorrect pipe properties before accepting a model handover.</p>
 <div class="links"><a href="demos/ifc-review.html" aria-label="Open IFC Review demo">Try demo ↗</a><a aria-label="Source for IFC Review" href="https://github.com/Gejix/ifc-review">GitHub</a></div>
 </article>
 
-<article data-kind="ai">
+<article data-kind="engineering-ai machine-learning">
 <a class="art" href="demos/3d-clearance.html" aria-label="Try 3D Clearance"><img loading="lazy" src="visuals/3d-clearance.svg" width="760" height="440" alt="An overlap of 31.6 mm between two insulated routes"></a>
 <div class="category">Nearest neighbours</div>
-<h3><a href="demos/3d-clearance.html">3D Clearance</a></h3>
+<h4><a href="demos/3d-clearance.html">3D Clearance</a></h4>
 <p>Move insulated pipes in 3D and see which clashes a designer should review first.</p>
 <div class="links"><a href="demos/3d-clearance.html" aria-label="Open 3D Clearance demo">Try demo ↗</a><a aria-label="Source for 3D Clearance" href="https://github.com/Gejix/3d-clearance">GitHub</a></div>
 </article>
 
-<article data-kind="ai data">
+<article data-kind="engineering-ai machine-learning data-analysis">
 <a class="art" href="demos/pipe-stress-review.html" aria-label="Try Pipe Stress Review"><img loading="lazy" src="visuals/pipe-stress-review.svg" width="760" height="440" alt="Node 70 moves from 0.346 to 0.792 below the 0.90 watch level"></a>
 <div class="category">Isolation forest</div>
-<h3><a href="demos/pipe-stress-review.html">Pipe Stress Review</a></h3>
+<h4><a href="demos/pipe-stress-review.html">Pipe Stress Review</a></h4>
 <p>Compare two stress reports and find unusual changes below the watch level.</p>
 <div class="links"><a href="demos/pipe-stress-review.html" aria-label="Open Pipe Stress Review demo">Try demo ↗</a><a aria-label="Source for Pipe Stress Review" href="https://github.com/Gejix/pipe-stress-review">GitHub</a></div>
 </article>
 
-<article data-kind="ai data">
+<article data-kind="engineering-ai machine-learning">
 <a class="art" href="demos/pipework-diff.html" aria-label="Try PipeworkDiff"><img loading="lazy" src="visuals/pipework-diff.svg" width="760" height="440" alt="Six extra valves at £185 each give an indicative increase of £1,110"></a>
 <div class="category">Logistic regression</div>
-<h3><a href="demos/pipework-diff.html">PipeworkDiff</a></h3>
+<h4><a href="demos/pipework-diff.html">PipeworkDiff</a></h4>
 <p>Match tender revisions and see when an old rate stops applying.</p>
 <div class="links"><a href="demos/pipework-diff.html" aria-label="Open PipeworkDiff demo">Try demo ↗</a><a aria-label="Source for PipeworkDiff" href="https://github.com/Gejix/pipework-diff">GitHub</a></div>
 </article>
 
-<article data-kind="ai data">
+<article data-kind="engineering-ai machine-learning data-analysis">
 <a class="art" href="demos/construction-forecasting.html" aria-label="Try Construction Forecasting"><img loading="lazy" src="visuals/construction-forecasting.svg" width="760" height="440" alt="Simulated test results. The plan missed by 39.30 days on average, the model by 9.66."></a>
 <div class="category">Random forest</div>
-<h3><a href="demos/construction-forecasting.html">Construction Forecasting</a></h3>
-<p>Estimate days remaining and compare the forecast with the programme.</p>
+<h4><a href="demos/construction-forecasting.html">Construction Forecasting</a></h4>
+<p>I revisited my MSc research to compare a random forest with the planned finish date on simulated projects.</p>
 <div class="links"><a href="demos/construction-forecasting.html" aria-label="Open Construction Forecasting demo">Try demo ↗</a><a aria-label="Source for Construction Forecasting" href="https://github.com/Gejix/construction-forecasting">GitHub</a></div>
 </article>
-</div></div>
-<div id="archive" data-kind="web data"><h2>Earlier projects<span>.</span></h2><p class="history">I started with small web apps, then built dashboards and trained my first models. These are the projects that taught me how.</p>
-<div class="tiles legacy"><article data-kind="web">
-<button class="art cube" data-project="cube" aria-label="View Panorama to Cubemap case study"><img src="cube.svg" alt="" width="760" height="460"></button>
-<div class="category">JavaScript &nbsp;/&nbsp; 360° imaging</div>
-<h3><button data-project="cube">Panorama to Cubemap</button></h3>
-<p>Convert batches of 360° panoramas into six cube faces in the browser, with control over the viewing angle.</p>
+</div></section>
+<section id="archive" aria-labelledby="old-title">
+  <div class="collection-head"><h3 id="old-title">Earlier projects</h3><p>From my first web apps to data dashboards and predictive models.</p></div>
+  <div class="tiles legacy">
+<article data-kind="archive machine-learning data-analysis">
+  <a class="art figure" href="https://github.com/Gejix/Applied-Data-Science-Capstone/blob/main/SpaceX_Machine_Learning_Prediction_Part_5.jupyterlite.ipynb" aria-label="Open notebook for Rocket landing prediction"><img loading="lazy" decoding="async" src="visuals/launches.svg" width="760" height="440" alt="My dashboard dataset includes 56 launches across four launch site labels."></a>
+  <div class="category">Python · Classification</div>
+  <h4><a href="https://github.com/Gejix/Applied-Data-Science-Capstone/blob/main/SpaceX_Machine_Learning_Prediction_Part_5.jupyterlite.ipynb">Rocket landing prediction</a></h4>
+  <p>I compared logistic regression, an SVM, a decision tree and nearest neighbours to predict whether a Falcon 9 booster would land.</p>
+  <div class="links"><a href="https://github.com/Gejix/Applied-Data-Science-Capstone/blob/main/SpaceX_Machine_Learning_Prediction_Part_5.jupyterlite.ipynb" aria-label="Open notebook for Rocket landing prediction">Open notebook ↗</a><a href="https://github.com/Gejix/Applied-Data-Science-Capstone" aria-label="GitHub for Rocket landing prediction">GitHub</a></div>
 </article>
-<article data-kind="data"><a class="art" target="_blank" rel="noopener" href="assets/img/HR%20Dashbord.JPG" aria-label="Enlarge Employee attrition and turnover screenshot"><img src="assets/img/HR%20Dashbord.JPG" alt="Employee attrition and turnover original screenshot" loading="lazy"></a><div class="category">Power BI</div><h3>Employee attrition and turnover</h3><p>I built this dashboard to investigate when employees left a pharmaceutical business and how turnover changed over time.</p><div class="links"><a href="assets/img/HR%20Dashbord.JPG" target="_blank" rel="noopener">Screenshot</a><a href="https://github.com/Gejix/HR_Analysis">GitHub</a></div></article><article data-kind="data web"><a class="art" target="_blank" rel="noopener" href="assets/img/D3js.JPG" aria-label="Enlarge Blue Oceania screenshot"><img src="assets/img/D3js.JPG" alt="Blue Oceania original screenshot" loading="lazy"></a><div class="category">D3.js · Retail analytics</div><h3>Blue Oceania</h3><p>I made a sales dashboard that lets people explore a superstore’s results in their browser.</p><div class="links"><a href="assets/img/D3js.JPG" target="_blank" rel="noopener">Screenshot</a><a href="https://github.com/Gejix/SuperStore_BA">GitHub</a></div></article><article data-kind="data"><a class="art" target="_blank" rel="noopener" href="assets/img/Obesity.JPG" aria-label="Enlarge Predicting obesity levels screenshot"><img src="assets/img/Obesity.JPG" alt="Predicting obesity levels original screenshot" loading="lazy"></a><div class="category">Machine learning · SVM</div><h3>Predicting obesity levels</h3><p>I trained a support vector machine to explore how a dataset of lifestyle factors relates to obesity classifications.</p><div class="links"><a href="assets/img/Obesity.JPG" target="_blank" rel="noopener">Screenshot</a><a href="https://www.kaggle.com/geraldjuwah/predicting-obesity-levels-from-various-risk-factor/">Kaggle</a></div></article><article data-kind="data web"><a class="art" target="_blank" rel="noopener" href="assets/img/Zeus.JPG" aria-label="Enlarge Zeus application screenshot"><img src="assets/img/Zeus.JPG" alt="Zeus application original screenshot" loading="lazy"></a><div class="category">Data visualisation</div><h3>Zeus application</h3><p>I charted police stop and search records from 2020 to 2022 alongside a separate view of COVID-19 cases in 2020.</p><div class="links"><a href="assets/img/Zeus.JPG" target="_blank" rel="noopener">Screenshot</a><a href="https://github.com/Gejix/Zeus_App">GitHub</a></div></article><article data-kind="web"><a class="art" target="_blank" rel="noopener" href="assets/img/GoldFish.JPG" aria-label="Enlarge GoldFish screenshot"><img src="assets/img/GoldFish.JPG" alt="GoldFish original screenshot" loading="lazy"></a><div class="category">Landing page · Design</div><h3>GoldFish</h3><p>An early exercise in explaining an upcoming app through a single promotional page.</p><div class="links"><a href="assets/img/GoldFish.JPG" target="_blank" rel="noopener">Screenshot</a><a href="https://github.com/Gejix/GoldFish">GitHub</a></div></article><article data-kind="web"><a class="art" target="_blank" rel="noopener" href="assets/img/Newsletter.JPG" aria-label="Enlarge Newsletter screenshot"><img src="assets/img/Newsletter.JPG" alt="Newsletter original screenshot" loading="lazy"></a><div class="category">API integration · Mailchimp</div><h3>Newsletter</h3><p>I connected a sign-up form to Mailchimp and handled the success and failure screens.</p><div class="links"><a href="assets/img/Newsletter.JPG" target="_blank" rel="noopener">Screenshot</a></div></article><article data-kind="web"><a class="art" target="_blank" rel="noopener" href="assets/img/todo%20app.JPG" aria-label="Enlarge Todo App screenshot"><img src="assets/img/todo%20app.JPG" alt="Todo App original screenshot" loading="lazy"></a><div class="category">MongoDB · Web development</div><h3>Todo App</h3><p>A multi-page task manager taught me how to keep a list in a database between visits.</p><div class="links"><a href="assets/img/todo%20app.JPG" target="_blank" rel="noopener">Screenshot</a><a href="https://github.com/Gejix/todo-applist-helixartz">GitHub</a></div></article><article data-kind="web"><a class="art" target="_blank" rel="noopener" href="assets/img/Note%20app.JPG" aria-label="Enlarge Note App screenshot"><img src="assets/img/Note%20app.JPG" alt="Note App original screenshot" loading="lazy"></a><div class="category">React · Material UI</div><h3>Note App</h3><p>I learnt to build reusable React components by designing a small app for adding and organising notes.</p><div class="links"><a href="assets/img/Note%20app.JPG" target="_blank" rel="noopener">Screenshot</a></div></article></div><p class="archiveNote" data-kind="web">The original Newsletter and Note App hosts may be offline. Their screenshots are preserved here.</p>
-<div class="more-projects"><a href="https://github.com/Gejix/Applied-Data-Science-Capstone" data-kind="data">Rocket landing prediction <span>Applied data science · Python</span></a>
-<a href="assets/Page/index.html" data-kind="web">Portfolio game <span>From my original website</span></a>
-<a href="https://github.com/Gejix?tab=repositories" data-kind="data web">More on GitHub <span>Explore the repository archive</span></a></div></div>
+<article data-kind="archive machine-learning data-analysis">
+  <a class="art wide" href="https://www.kaggle.com/code/geraldjuwah/predicting-obesity-levels-from-various-risk-factor" aria-label="View study for Predicting obesity levels"><img loading="lazy" decoding="async" src="thumbs/obesity.webp" width="760" height="440" alt="Opening slide of my Teesside University study."></a>
+  <div class="category">Machine learning · SVM</div>
+  <h4><a href="https://www.kaggle.com/code/geraldjuwah/predicting-obesity-levels-from-various-risk-factor">Predicting obesity levels</a></h4>
+  <p>I used a support vector machine to explore how lifestyle factors relate to obesity categories in a research dataset.</p>
+  <div class="links"><a href="https://www.kaggle.com/code/geraldjuwah/predicting-obesity-levels-from-various-risk-factor" aria-label="View study for Predicting obesity levels">View study ↗</a><a href="assets/img/Obesity.JPG" aria-label="Screenshot for Predicting obesity levels">Screenshot</a></div>
+</article>
+<article data-kind="archive machine-learning data-analysis">
+  <a class="art figure" href="https://github.com/Gejix/Datatest/blob/master/DS0103EN-Exercise-From-Modeling-to-Evaluation.ipynb" aria-label="Open notebook for Classifying recipes"><img loading="lazy" decoding="async" src="visuals/cuisine.svg" width="760" height="440" alt="A decision tree maps ingredients to Chinese, Indian, Japanese, Korean or Thai cuisine."></a>
+  <div class="category">Python · Decision trees</div>
+  <h4><a href="https://github.com/Gejix/Datatest/blob/master/DS0103EN-Exercise-From-Modeling-to-Evaluation.ipynb">Classifying recipes</a></h4>
+  <p>In this guided exercise I explored how a decision tree uses ingredients to classify recipes from five cuisines.</p>
+  <div class="links"><a href="https://github.com/Gejix/Datatest/blob/master/DS0103EN-Exercise-From-Modeling-to-Evaluation.ipynb" aria-label="Open notebook for Classifying recipes">Open notebook ↗</a><a href="https://github.com/Gejix/Datatest" aria-label="GitHub for Classifying recipes">GitHub</a></div>
+</article>
+<article data-kind="archive data-analysis">
+  <a class="art wide" href="https://github.com/Gejix/HR_Analysis#readme" aria-label="Read analysis for Employee attrition and turnover"><img loading="lazy" decoding="async" src="thumbs/hr-dashbord.webp" width="760" height="440" alt="HR dashboard with headcount and turnover measures."></a>
+  <div class="category">Power BI · HR analytics</div>
+  <h4><a href="https://github.com/Gejix/HR_Analysis#readme">Employee attrition and turnover</a></h4>
+  <p>I built a Power BI dashboard to investigate when employees left a pharmaceutical business and how turnover changed over time.</p>
+  <div class="links"><a href="https://github.com/Gejix/HR_Analysis#readme" aria-label="Read analysis for Employee attrition and turnover">Read analysis ↗</a><a href="assets/img/HR%20Dashbord.JPG" aria-label="Screenshot for Employee attrition and turnover">Screenshot</a><a href="https://github.com/Gejix/HR_Analysis/blob/main/src/HR%20Analysis.pbix" aria-label="Power BI for Employee attrition and turnover">Power BI</a></div>
+</article>
+<article data-kind="archive data-analysis development">
+  <a class="art wide" href="https://gejix.github.io/SuperStore_BA/" aria-label="Open dashboard for Blue Oceania"><img loading="lazy" decoding="async" src="thumbs/d3js.webp" width="760" height="440" alt="Blue Oceania sales charts and a cost and profit comparison."></a>
+  <div class="category">D3.js · Retail analytics</div>
+  <h4><a href="https://gejix.github.io/SuperStore_BA/">Blue Oceania</a></h4>
+  <p>Our team built an interactive sales dashboard for a superstore. My tornado chart compares costs, profit and loss across product categories.</p>
+  <div class="links"><a href="https://gejix.github.io/SuperStore_BA/" aria-label="Open dashboard for Blue Oceania">Open dashboard ↗</a><a href="https://github.com/Gejix/SuperStore_BA" aria-label="GitHub for Blue Oceania">GitHub</a><a href="assets/img/D3js.JPG" aria-label="Screenshot for Blue Oceania">Screenshot</a></div>
+</article>
+<article data-kind="archive development data-analysis">
+  <a class="art " href="https://github.com/Gejix/Zeus_App#readme" aria-label="View project for Zeus application"><img loading="lazy" decoding="async" src="thumbs/zeus.webp" width="760" height="440" alt="The original Zeus desktop interface."></a>
+  <div class="category">Python · Data visualisation</div>
+  <h4><a href="https://github.com/Gejix/Zeus_App#readme">Zeus application</a></h4>
+  <p>I built a desktop app with two data views. One explores stop and search records from 2020 to 2022. The other shows 2020 COVID-19 cases.</p>
+  <div class="links"><a href="https://github.com/Gejix/Zeus_App#readme" aria-label="View project for Zeus application">View project ↗</a><a href="assets/img/Zeus.JPG" aria-label="Screenshot for Zeus application">Screenshot</a></div>
+</article>
+<article data-kind="archive development design">
+  <a class="art figure" href="https://gejix.github.io/panorama-to-cubemap_multipleImage/" aria-label="Open converter for Panorama to Cubemap"><img loading="lazy" decoding="async" src="cube.svg" width="760" height="440" alt="A panoramic image unfolded onto six faces."></a>
+  <div class="category">JavaScript · 360° imaging</div>
+  <h4><a href="https://gejix.github.io/panorama-to-cubemap_multipleImage/">Panorama to Cubemap</a></h4>
+  <p>I used Web Workers to convert batches of 360° panoramas into six cube faces without blocking the browser.</p>
+  <div class="links"><a href="https://gejix.github.io/panorama-to-cubemap_multipleImage/" aria-label="Open converter for Panorama to Cubemap">Open converter ↗</a><a href="https://github.com/Gejix/panorama-to-cubemap_multipleImage" aria-label="GitHub for Panorama to Cubemap">GitHub</a><button type="button" data-project="cube" hidden>Case study</button></div>
+</article>
+<article data-kind="archive design development marketing">
+  <a class="art " href="https://gejix.github.io/GoldFish/" aria-label="Visit website for GoldFish"><img loading="lazy" decoding="async" src="thumbs/goldfish.webp" width="760" height="440" alt="GoldFish blue landing page with a custom aquarium."></a>
+  <div class="category">Landing page · Design</div>
+  <h4><a href="https://gejix.github.io/GoldFish/">GoldFish</a></h4>
+  <p>An aquarium landing page where I practised responsive layouts, pricing comparisons and calls to action.</p>
+  <div class="links"><a href="https://gejix.github.io/GoldFish/" aria-label="Visit website for GoldFish">Visit website ↗</a><a href="https://github.com/Gejix/GoldFish" aria-label="GitHub for GoldFish">GitHub</a><a href="assets/img/GoldFish.JPG" aria-label="Screenshot for GoldFish">Screenshot</a></div>
+</article>
+<article data-kind="archive development marketing">
+  <a class="art " href="apps/newsletter.html" aria-label="Open newsletter for Newsletter"><img loading="lazy" decoding="async" src="thumbs/newsletter.webp" width="760" height="440" alt="My original newsletter signup screen."></a>
+  <div class="category">Mailchimp · Email marketing</div>
+  <h4><a href="apps/newsletter.html">Newsletter</a></h4>
+  <p>My original sign-up form used Mailchimp. This edition lets you read my engineering notes, follow the RSS feed and try the sign-up flow.</p>
+  <div class="links"><a href="apps/newsletter.html" aria-label="Open newsletter for Newsletter">Open newsletter ↗</a><a href="assets/img/Newsletter.JPG" aria-label="Screenshot for Newsletter">Screenshot</a></div>
+</article>
+<article data-kind="archive development">
+  <a class="art " href="apps/todo.html" aria-label="Try app for Todo App"><img loading="lazy" decoding="async" src="thumbs/todo-app.webp" width="760" height="440" alt="Purple Today list from my original task manager."></a>
+  <div class="category">Node.js · MongoDB</div>
+  <h4><a href="apps/todo.html">Todo App</a></h4>
+  <p>The original used Express and MongoDB. Try the browser edition to organise tasks into lists and keep them on this device.</p>
+  <div class="links"><a href="apps/todo.html" aria-label="Try app for Todo App">Try app ↗</a><a href="https://github.com/Gejix/todo-applist-helixartz" aria-label="GitHub for Todo App">GitHub</a><a href="assets/img/todo%20app.JPG" aria-label="Screenshot for Todo App">Screenshot</a></div>
+</article>
+<article data-kind="archive development design">
+  <a class="art " href="apps/notes.html" aria-label="Try app for Note App"><img loading="lazy" decoding="async" src="thumbs/note-app.webp" width="760" height="440" alt="Original yellow notes workspace."></a>
+  <div class="category">React · Interface design</div>
+  <h4><a href="apps/notes.html">Note App</a></h4>
+  <p>I used React and Material UI to design a notes board. The browser edition lets you add, edit and search notes on this device.</p>
+  <div class="links"><a href="apps/notes.html" aria-label="Try app for Note App">Try app ↗</a><a href="assets/img/Note%20app.JPG" aria-label="Screenshot for Note App">Screenshot</a></div>
+</article>
+<article data-kind="archive development design">
+  <a class="art figure space" href="assets/Page/index.html" aria-label="Play game for Portfolio game"><img loading="lazy" decoding="async" src="thumbs/space.webp" width="760" height="440" alt="The game’s original star field."></a>
+  <div class="category">JavaScript · Canvas</div>
+  <h4><a href="assets/Page/index.html">Portfolio game</a></h4>
+  <p>A small space game from my original portfolio. Steer the ship and clear approaching targets using touch controls or the keyboard.</p>
+  <div class="links"><a href="assets/Page/index.html" aria-label="Play game for Portfolio game">Play game ↗</a><a href="https://github.com/Gejix/GeraldJuwah-Portfolio/blob/main/assets/js/game.js" aria-label="Source for Portfolio game">Source</a></div>
+</article>
+</div></section>
+</div>
+<a class="textlink all-repos" href="https://github.com/Gejix?tab=repositories">Explore more on GitHub ↗</a>
 </section>
 <div class="wash" id="services">
 <section class="wrap block split" id="experience">

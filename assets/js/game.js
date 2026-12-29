@@ -7,12 +7,12 @@ canvas.height = window.innerHeight;
 
 // Load the ship image
 const shipImage = new Image();
-shipImage.src = '../img/fighter_jet.png'; // Update this path to where you saved the fighter jet image
+
 
 // Ship properties
 let ship = {
   x: canvas.width / 2 - 25,
-  y: canvas.height - 100,
+  y: canvas.height - 150,
   width: 50,
   height: 50,
   speed: 8,
@@ -104,6 +104,7 @@ function detectCollisions() {
         lasers[i].y < enemies[j].y + enemies[j].height &&
         lasers[i].y + lasers[i].height > enemies[j].y
       ) {
+        document.getElementById('score').textContent = 'Hits ' + (++hits);
         // Remove both laser and enemy
         lasers.splice(i, 1);
         enemies.splice(j, 1);
@@ -115,6 +116,7 @@ function detectCollisions() {
 
 // Update game elements and redraw canvas
 function update() {
+  if (paused) return;
   // Clear the canvas
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -129,37 +131,52 @@ function update() {
   spawnEnemies();
 
   // Request the next frame
-  requestAnimationFrame(update);
+  frame = requestAnimationFrame(update);
 }
 
-// Handle keydown events
-function keyDown(e) {
-  if (e.key === 'ArrowRight' || e.key === 'd') {
-    ship.dx = ship.speed;
-  } else if (e.key === 'ArrowLeft' || e.key === 'a') {
-    ship.dx = -ship.speed;
-  } else if (e.key === ' ') {
-    shootLaser();
+// Support touch, mouse, keyboard and viewport changes using the original game loop.
+let paused = true, hits = 0, ready = false, frame;
+const pause = document.getElementById('pause');
+function togglePause() {
+  if (!ready) return;
+  cancelAnimationFrame(frame);
+  paused = !paused;
+  ship.dx = 0;
+  pause.textContent = paused ? 'Resume' : 'Pause';
+  if (!paused) frame = requestAnimationFrame(update);
+}
+pause.onclick = togglePause;
+const steer = direction => { if (!paused) ship.dx = direction * ship.speed; };
+for (const [name,direction] of [['left',-1],['right',1]]) {
+  const btn = document.getElementById(name);
+  btn.onpointerdown = e => {btn.setPointerCapture(e.pointerId);steer(direction);};
+  btn.onlostpointercapture = () => steer(0);
+  btn.onclick = e => {if (!e.detail && !paused) {steer(direction);setTimeout(()=>steer(0),100);}};
+}
+document.getElementById('shoot').onclick = () => {if (!paused) shootLaser();};
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'd') steer(1);
+  if (e.key === 'ArrowLeft' || e.key === 'a') steer(-1);
+  if (e.key === ' ' && !e.target.matches('button,a')) {
+    e.preventDefault();
+    if (!paused) shootLaser();
   }
+});
+document.addEventListener('keyup', e => {
+  if (['ArrowRight','ArrowLeft','d','a'].includes(e.key)) steer(0);
+});
+window.addEventListener('blur', () => steer(0));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !paused) togglePause();
+});
+function resizeGame() {
+  const ratio = canvas.width ? ship.x / canvas.width : .5;
+  canvas.width = canvas.clientWidth;
+  canvas.height = canvas.clientHeight;
+  ship.y = Math.max(80, canvas.height - 150);
+  ship.x = Math.min(canvas.width-ship.width, ratio*canvas.width);
+  if (paused && ready) drawShip();
 }
-
-// Handle keyup events
-function keyUp(e) {
-  if (
-    e.key === 'ArrowRight' ||
-    e.key === 'ArrowLeft' ||
-    e.key === 'd' ||
-    e.key === 'a'
-  ) {
-    ship.dx = 0;
-  }
-}
-
-// Event listeners for key presses
-document.addEventListener('keydown', keyDown);
-document.addEventListener('keyup', keyUp);
-
-// Ensure the ship image is loaded before starting the game loop
-shipImage.onload = () => {
-  update();
-};
+window.addEventListener('resize', resizeGame);
+shipImage.onload = () => {resizeGame(); ready = true; togglePause();};
+shipImage.src = '../img/fighter_jet.png';
