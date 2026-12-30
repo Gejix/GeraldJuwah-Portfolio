@@ -5,10 +5,9 @@ function element(tag, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-function button(text, onClick, name, style='light') {
+function button(text, onClick, name) {
   const node = element('button', text);
   node.type = 'button';
-  node.className = style;
   node.onclick = onClick;
   if (name) node.setAttribute('aria-label', name);
   return node;
@@ -49,18 +48,43 @@ function valueOf(field) {
   return value;
 }
 function startTasks() {
+  // Only seed the original example list for a browser without saved data.
+  const examples = ['Welcome to your todolist!', '<-- Hit this to delete an item.',
+    'Hit the + button to add an item', 'Buy car'];
   const db = store('gerald-portfolio.todo.v1', {
-    current:'today', lists:[{id:'today',name:'Today',items:[]}]
+    current:'today', lists:[{id:'today', name:'Today',
+      items:examples.map((text,i) => ({id:'sample-'+i, text, done:false}))}]
   }, state => state.lists.some(l => l.id === 'today') &&
     state.lists.every(l => typeof l.name === 'string' && Array.isArray(l.items) &&
       l.items.every(t => typeof t.text === 'string' && typeof t.done === 'boolean')));
   const state = db.data;
   const current = () => state.lists.find(l => l.id === state.current) || state.lists[0];
-  let view = 'all';
+  const title = byId('listTitle'), options = byId('options'), undo = byId('undo');
+  let view = 'open';
+  let timer;
+  function showOptions(show) {
+    options.hidden = !show;
+    title.setAttribute('aria-expanded',String(show));
+  }
+  title.onclick = () => showOptions(options.hidden);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !options.hidden) {
+      showOptions(false);
+      title.focus();
+    }
+  });
   function commit(message) {
+    undo.hidden = true;
     db.save();
     render();
     statusMessage(message);
+  }
+  function switchList(id, message) {
+    state.current = id;
+    view = 'open';
+    showOptions(false);
+    commit(message);
+    byId('task').focus({preventScroll:true});
   }
   function edit(item, row) {
     const form = element('form'), field = element('input'), save = element('button','Save');
@@ -75,7 +99,13 @@ function startTasks() {
       item.text = text;
       commit('Task updated.');
     };
-    form.append(field, save, button('Cancel', render));
+    function remove() {
+      const list = current();
+      list.items = list.items.filter(t => t !== item);
+      commit('Task deleted.');
+    }
+    form.onkeydown = e => {if (e.key === 'Escape') render();};
+    form.append(field,save,button('Cancel',render),button('Delete',remove));
     row.replaceChildren(form);
     field.focus();
     field.select();
@@ -83,45 +113,43 @@ function startTasks() {
   function render() {
     const list = current();
     byId('lists').replaceChildren(...state.lists.map(l => {
-      const pick = button(l.name, () => {
-        state.current = l.id;
-        view = 'all';
-        commit('');
-      },l.name,'');
+      const pick = button(l.name, () => switchList(l.id, 'Showing '+l.name));
       pick.setAttribute('aria-pressed',String(l === list));
-      pick.append(element('span',l.items.filter(t => !t.done).length));
       return pick;
     }));
-    byId('listTitle').textContent = list.name;
+    title.textContent = list.name + (view === 'open' ? '' : view === 'done' ? ' · Done' : ' · All');
     byId('removeList').hidden = list.id === 'today';
-    const done = list.items.filter(t => t.done).length;
-    byId('progress').textContent = done + ' of ' + list.items.length + ' done';
-    byId('bar').style.width = (done / (list.items.length || 1) * 100) + '%';
-    byId('clear').hidden = !done;
+    byId('clear').hidden = !list.items.some(t => t.done);
     document.querySelectorAll('[data-view]').forEach(btn => {
       btn.setAttribute('aria-pressed',String(btn.dataset.view === view));
     });
     const tasks = list.items.filter(t => view === 'all' || t.done === (view === 'done'));
-    byId('empty').hidden = Boolean(tasks.length);
-    byId('empty').textContent = !list.items.length ? 'Add your first task above.' :
-      (view === 'open' ? 'All tasks are complete.' : 'No completed tasks yet.');
-    byId('tasks').replaceChildren(...tasks.map(item => {
-      const row = element('li'), label = element('label'), checkbox = element('input');
-      checkbox.type = 'checkbox';
-      checkbox.checked = item.done;
-      checkbox.dataset.task = item.id;
-      checkbox.onchange = () => {
-        item.done = checkbox.checked;
+    byId('tasks').replaceChildren(...tasks.map((item,index) => {
+      const row = element('li'), check = element('input');
+      row.className = 'item';
+      check.type = 'checkbox';
+      check.checked = item.done;
+      check.setAttribute('aria-label',(item.done ? 'Reopen ' : 'Complete ')+item.text);
+      check.onchange = () => {
+        item.done = check.checked;
         commit(item.done ? 'Task completed.' : 'Task reopened.');
-        const next = Array.from(document.querySelectorAll('[data-task]')).find(c => c.dataset.task === item.id);
-        (next || byId('task')).focus({preventScroll:true});
+        // Checking a task removes it from Today. It stays recoverable under Done.
+        if (view === 'open') {
+          undo.hidden = false;
+          clearTimeout(timer);
+          undo.querySelector('button').onclick = () => {
+            item.done = false;
+            commit('Task restored.');
+          };
+          timer = setTimeout(() => {undo.hidden = true;}, 5000);
+        }
+        const checks = byId('tasks').querySelectorAll('input');
+        (checks[index] || checks[index-1] || byId('task')).focus({preventScroll:true});
       };
-      label.append(checkbox,element('span',item.text));
-      row.append(label,button('Edit',() => edit(item,row),'Edit '+item.text),
-        button('Delete',() => {
-          list.items = list.items.filter(t => t !== item);
-          commit('Task removed.');
-        },'Delete '+item.text,'light danger'));
+      const text = button(item.text, () => edit(item,row), 'Edit '+item.text);
+      text.className = 'task-text';
+      text.title = 'Edit item';
+      row.append(check,text);
       return row;
     }));
   }
@@ -136,11 +164,8 @@ function startTasks() {
     }
     const id = newId();
     state.lists.push({id,name,items:[]});
-    state.current = id;
-    view = 'all';
     input.value = '';
-    commit('List created.');
-    byId('task').focus();
+    switchList(id,'List created.');
   };
   byId('addTask').onsubmit = e => {
     e.preventDefault();
@@ -148,27 +173,29 @@ function startTasks() {
     if (!text) return;
     current().items.push({id:newId(),text,done:false});
     input.value = '';
-    view = 'all';
+    view = 'open';
+    showOptions(false);
     commit('Task added.');
     input.focus();
   };
   document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
     view = b.dataset.view;
+    showOptions(false);
     render();
+    title.focus();
   });
   byId('clear').onclick = () => {
     if (!confirm('Clear the completed tasks in this list?')) return;
     const list = current();
     list.items = list.items.filter(t => !t.done);
+    view = 'open';
     commit('Completed tasks removed.');
   };
   byId('removeList').onclick = () => {
     const list = current();
     if (list.id === 'today' || !confirm('Delete “' + list.name + '” and its tasks?')) return;
     state.lists = state.lists.filter(l => l !== list);
-    state.current = 'today';
-    view = 'all';
-    commit('List deleted.');
+    switchList('today','List deleted.');
   };
   render();
 }
@@ -179,18 +206,22 @@ function startNotes() {
   let editing = null;
   function setEditor(note) {
     editing = note;
-    byId('editorTitle').textContent = note ? 'Edit note' : 'New note';
     byId('title').value = note ? note.title : '';
     byId('body').value = note ? note.body : '';
     byId('title').setCustomValidity('');
     byId('body').setCustomValidity('');
-    byId('save').textContent = note ? 'Save changes' : 'Add note';
+    const save = byId('save');
+    save.textContent = note ? '✓' : '+';
+    save.title = note ? 'Save changes' : 'Add note';
+    save.setAttribute('aria-label',save.title);
     byId('cancel').hidden = !note;
     if (note) byId('title').focus();
   }
   function render() {
     const query = byId('find').value.trim().toLowerCase();
     const filtered = notes.filter(n => (n.title+' '+n.body).toLowerCase().includes(query));
+    byId('find').hidden = !notes.length;
+    if (!notes.length) byId('find').value = '';
     byId('board').replaceChildren(...filtered.map(n => {
       const card = element('article'), actions = element('div');
       actions.className = 'actions';
@@ -202,13 +233,11 @@ function startNotes() {
           db.save();
           render();
           statusMessage('Note deleted.');
-        },'Delete '+n.title,'light danger'));
-      card.append(element('h3',n.title), element('p',n.body), actions);
+        },'Delete '+n.title));
+      card.append(element('h2',n.title), element('p',n.body), actions);
       return card;
     }));
-    byId('empty').hidden = filtered.length > 0;
-    byId('empty').textContent = notes.length ? 'No matching notes.' : 'Use the form to add your first note.';
-    byId('count').textContent = filtered.length + (filtered.length === 1 ? ' note' : ' notes');
+    byId('empty').hidden = !notes.length || filtered.length > 0;
   }
   byId('cancel').onclick = () => setEditor(null);
   byId('find').oninput = render;

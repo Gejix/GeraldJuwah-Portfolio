@@ -1,34 +1,33 @@
 <!doctype html>
-<html lang="en-GB"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engineering Notes · Gerald Juwah</title><link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="app.css">
-<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="feed.xml">
-<script defer src="newsletter.js"></script>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Newsletter Signup · Helix art newsletters</title>
+  <link rel="icon" href="newsletter-art.webp">
+  <link rel="stylesheet" href="app.css?v=helix1">
+  <script defer src="newsletter.js?v=helix1"></script>
 </head>
 <body class="news">
-<header><a href="../" aria-label="Gerald Juwah home"><img src="../mark.svg" width="53" height="46" alt=""></a><a href="../#archive">← Earlier projects</a></header>
-<main>
-<p class="kicker">Gerald Juwah &nbsp; / &nbsp; Newsletter</p><h1>Engineering Notes<span>.</span></h1>
-<p class="lead">Short notes about the engineering decisions behind my tools. Each example uses fictional data.</p>
-<div class="actions"><a class="button" href="#subscribe">Follow by RSS</a><a class="button" href="#signup">Newsletter sign-up</a></div>
-<div class="layout"><section class="panel" aria-label="Newsletter articles"><article id="valve"><p class="kicker">01 &nbsp; / &nbsp; Drawings</p><h2>Why a 12 mm difference can be 10 mm outside tolerance</h2><p>The drawing gives a valve length of 322 mm. The register calls for 310 mm with a tolerance of 2 mm either way. That places the upper limit at 312 mm.</p><p>The difference from nominal is 12 mm. The distance beyond the limit is 10 mm. I keep both numbers in the review so a designer can see exactly what triggered the flag.</p><a href="../demos/engineering-pdf-intelligence.html">Check the sample valve ↗</a></article>
-<article id="stress"><p class="kicker">02 &nbsp; / &nbsp; Pipe stress</p><h2>What changed at node 70?</h2><p>In the first export the reported stress was 34.6% of the allowable. In the next revision it reached 79.2%. Both values are below the 90% watch level.</p><p>A threshold alone would miss that movement. The review tool highlights the change so an engineer can check the original cases and inputs. The flag alone cannot establish why the value changed.</p><a href="../demos/pipe-stress-review.html">Compare the two revisions ↗</a></article>
-<article id="tender"><p class="kicker">03 &nbsp; / &nbsp; Estimating</p><h2>When can you reuse a unit rate?</h2><p>Six extra valves at £185 each would add £1,110 to a tender if the same rate still applies. A change in material can invalidate that assumption.</p><p>In the tender example, change the material to SS316. The tool removes the indicative amount and asks for a new price.</p><a href="../demos/pipework-diff.html">Try the tender example ↗</a></article>
-</section>
-<aside>
-<section class="panel" id="subscribe"><h2>Follow by RSS</h2><p>Paste this link into a feed reader to follow new issues without sharing your email.</p>
-<label for="feedURL">Feed address</label><div class="inline"><input type="url" id="feedURL" readonly value="https://gejix.github.io/GeraldJuwah-Portfolio/apps/feed.xml"><button id="copy" hidden>Copy</button></div>
-<p role="status" class="small" id="copied"></p><a href="feed.xml">Open RSS feed ↗</a></section>
-<section class="panel" id="signup"><h2>Newsletter sign-up</h2>
-<div id="preview"><p class="small">Try the original sign-up flow with sample details. This preview sends no email and saves no addresses.</p>
-<form id="example" autocomplete="off" hidden>
-<label for="first">First name</label><input id="first" required maxlength="50" value="Alex">
-<label for="last">Last name</label><input id="last" required maxlength="50" value="Morgan">
-<label for="email">Email address</label><input type="email" id="email" required maxlength="180" value="alex@example.com">
-<div class="actions"><button class="primary">Preview sign-up</button></div>
-</form><div id="previewResult" hidden><h3 id="greeting" tabindex="-1"></h3><p>This is how a successful sign-up looks. To follow the newsletter now, use the RSS link above.</p><button id="retry">Try again</button></div>
-</div></section></aside></div>
-</main>
-<footer><span>Gerald Juwah · Engineering Notes</span><a href="../#projects">All projects ↗</a></footer>
-</body></html>
+  <main>
+    <img src="newsletter-art.webp" width="120" height="70" alt="">
+    <div id="preview">
+      <form id="example" autocomplete="off" aria-describedby="notice">
+        <h1>Signup to my<br>Newsletter</h1>
+        <input id="first" placeholder="First Name" aria-label="First Name" maxlength="50" required autofocus>
+        <input id="last" placeholder="Last Name" aria-label="Last Name" maxlength="50" required>
+        <input id="email" type="email" placeholder="Email" aria-label="Email" maxlength="180" required>
+        <button type="submit" disabled>Sign up</button>
+        <small id="notice">Preview only. No details are saved or sent.</small>
+      </form>
+      <div id="previewResult" hidden>
+        <h1 id="greeting" tabindex="-1"></h1>
+        <p>That’s the end of the sign-up preview. Your details haven’t been saved or sent.</p>
+        <button type="button" id="retry">Try again</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to try the sign-up preview.</noscript>
+    <footer>© Helix art newsletters</footer>
+  </main>
+</body>
+</html>

@@ -1,26 +1,31 @@
 <!doctype html>
-<html lang="en-GB"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Note App · Gerald Juwah</title><link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="app.css">
-<link rel="alternate" type="application/rss+xml" title="Engineering Notes" href="feed.xml">
-<script defer src="workspace.js"></script>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css?v=helix1">
+  <script defer src="workspace.js?v=helix1"></script>
 </head>
 <body class="notes">
-<header><a href="../" aria-label="Gerald Juwah home"><img src="../mark.svg" width="53" height="46" alt=""></a><a href="../#archive">← Earlier projects</a></header>
-<main>
-<p class="kicker">Personal notebook</p><h1>Note App<span>.</span></h1>
-<p class="lead">Capture ideas, edit them and search your notes. They stay in this browser on this device.</p>
-<p class="notice" role="status" id="storage"></p><p class="notice" role="status" id="status"></p>
-<noscript>Enable JavaScript to use this browser edition.</noscript>
-<div class="layout">
-<form id="editor" class="panel">
-<h2 id="editorTitle">New note</h2>
-<label for="title">Title</label><input id="title" placeholder="Give your note a title" maxlength="90" required autocomplete="off">
-<label for="body">Note</label><textarea id="body" placeholder="Write something to remember…" maxlength="4000" required></textarea>
-<div class="actions"><button class="primary" id="save">Add note</button><button type="button" id="cancel" hidden>Cancel</button></div>
-</form>
-<section><div class="row"><h2>My notes</h2><span id="count" class="small" role="status"></span></div><label for="find">Search notes</label><input type="search" id="find" autocomplete="off" placeholder="Search titles and text"><div id="board"></div><p id="empty" class="empty">Use the form to add your first note.</p></section></div>
-</main>
-<footer><span>Gerald Juwah · Browser edition</span><a href="../#projects">All projects ↗</a></footer>
-</body></html>
+  <header>
+    <h1><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M4 4a2 2 0 0 1 2-2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM13 3.5V9h5.5ZM11 11v3H8v2h3v3h2v-3h3v-2h-3v-3Z"/>
+    </svg>Notes</h1>
+    <input type="search" id="find" autocomplete="off" placeholder="Search notes" aria-label="Search notes" hidden>
+  </header>
+  <main>
+    <noscript>Enable JavaScript to add and save notes.</noscript>
+    <p role="status" id="storage"></p><p class="sr-only" role="status" id="status"></p>
+    <form id="editor" aria-label="Note">
+      <input id="title" placeholder="Title" aria-label="Title" maxlength="90" required autocomplete="off">
+      <textarea id="body" placeholder="Take a note..." aria-label="Note text" rows="3" maxlength="4000" required></textarea>
+      <button type="button" id="cancel" hidden>Cancel</button>
+      <button type="submit" id="save" aria-label="Add note" title="Add note">+</button>
+    </form>
+    <section aria-label="Saved notes" id="board"></section>
+    <p role="status" id="empty" hidden>No matching notes.</p>
+  </main>
+</body>
+</html>
